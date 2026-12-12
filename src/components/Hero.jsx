@@ -1,62 +1,161 @@
-import { useState, useEffect } from 'react'
-import { Icon } from './Icon.jsx'
-import { PROFILE } from '../data/data.js'
-import hardikPhoto from '/hardik.png'
+import { useState } from 'react'
+import { PROFILE, HERO_METRICS, JAPAN_READINESS, RESUMES } from '../data/profileData.js'
+import { assetUrl } from '../utils/assetUrl.js'
+import { Icon } from './Icons.jsx'
 
-function jumpTo(e, id) {
-  e.preventDefault()
-  const el = document.getElementById(id)
-  if (el) window.scrollTo({ top: el.offsetTop - 40, behavior: 'smooth' })
-}
-
-export function Hero() {
-  const [ti, setTi] = useState(0)
-
-  useEffect(() => {
-    const id = setInterval(() => setTi((i) => (i + 1) % PROFILE.titles.length), 2600)
-    return () => clearInterval(id)
-  }, [])
+export function Hero({ lang = 'en' }) {
+  const [shadowVisible, setShadowVisible] = useState(true)
+  const isJp = lang === 'jp'
+  const copy = isJp ? PROFILE.jp : PROFILE.en
+  const primaryResume = RESUMES[0]
 
   return (
-    <section id="home" className="hero">
-      <div className="hero-left">
-        <div className="glass hero-card">
-          <div className="ds-label hero-kicker">// PORTFOLIO — 2026</div>
-          <h1 className="hero-name">{PROFILE.name}</h1>
-          <div className="hero-title">
-            <span className="hero-title-text">{PROFILE.titles[ti]}</span>
-            <span className="hero-cursor" />
-          </div>
-          <div className="hero-contact">
-            <a href={`tel:${PROFILE.phone.replace(/\s/g, '')}`}>
-              <Icon name="phone" size={15} stroke="var(--accent)" /> {PROFILE.phone}
-            </a>
-            <a href={`mailto:${PROFILE.email}`}>
-              <Icon name="mail" size={15} stroke="var(--accent)" /> {PROFILE.email}
-            </a>
-            <span>
-              <Icon name="map-pin" size={15} stroke="var(--accent)" /> {PROFILE.location}
-            </span>
-          </div>
-          <div className="hero-actions">
-            <a className="btn-primary" href="#projects" onClick={(e) => jumpTo(e, 'projects')}>
-              View projects
-            </a>
-            <a className="btn-ghost" href="#summary" onClick={(e) => jumpTo(e, 'summary')}>
-              Read summary <Icon name="arrow-up-right" size={15} stroke="currentColor" />
-            </a>
-          </div>
-        </div>
-        <div className="scroll-hint">
-          <Icon name="arrow-down" size={16} stroke="var(--fg3)" /> Scroll
-        </div>
-      </div>
+    <section id="overview" className="hero-section">
+      <div className="shell-container hero-grid">
+        <div className="seinen-frame hero-main-panel">
+          <div>
+            <div className="availability-row">
+              <span className="badge-pill badge-ready">
+                <span className="live-dot" aria-hidden="true" />
+                {isJp ? '日本でのAI・データ職 積極応募中（CoE発給後 即日入社可）' : 'Open to Roles in Japan · Immediate Start Upon CoE'}
+              </span>
+              <span className="badge-pill badge-seal">
+                {isJp ? 'OCI 2025 認定データサイエンティスト' : 'OCI 2025 Certified Data Scientist'}
+              </span>
+            </div>
 
-      <div className="hero-right">
-        <div className="photo-wrap">
-          <img className="hero-photo" src={hardikPhoto} alt="Hardik Chemburkar" />
-          <div className="photo-tag ds-mono">DS · AI</div>
+            <h1 className="hero-headline">
+              {PROFILE.name}
+              {isJp && (
+                <span
+                  style={{
+                    display: 'block',
+                    fontSize: 'clamp(16px, 2vw, 21px)',
+                    fontWeight: 700,
+                    color: 'var(--ink-muted)',
+                    marginTop: '4px',
+                  }}
+                >
+                  {PROFILE.katakana}
+                </span>
+              )}
+            </h1>
+
+            <p className="hero-role-bar">{copy.roleHeadline}</p>
+            <p className="hero-thesis">{copy.heroThesis}</p>
+            {!isJp && <p className="hero-subthesis">{copy.subThesis}</p>}
+
+            {isJp && (
+              <div>
+                <h2 className="shokumu-table-title">{JAPAN_READINESS.jp.tableTitle}</h2>
+                <table className="shokumu-table">
+                  <tbody>
+                    {JAPAN_READINESS.jp.rows.map((row) => (
+                      <tr key={row.label}>
+                        <th scope="row">{row.label}</th>
+                        <td>{row.value}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
+
+          <div className="hero-metrics-grid" aria-label={isJp ? '主要定量実績' : 'Key Quantified Achievements'}>
+            {HERO_METRICS.map((m) => {
+              const mc = isJp ? m.jp : m.en
+              return (
+                <div key={m.value} className="metric-tile screentone-bg">
+                  <span className="metric-big tabular-num">{m.value}</span>
+                  <span className="metric-unit">{mc.unit}</span>
+                  <span className="metric-detail">{mc.detail}</span>
+                </div>
+              )
+            })}
+          </div>
+
+          {!isJp && (
+            <div className="readiness-strip" aria-label="Japan Relocation and Hiring Readiness">
+              <div className="readiness-item">
+                <strong>Relocation:</strong> {JAPAN_READINESS.en.relocation}
+              </div>
+              <div className="readiness-item">
+                <strong>Earliest Start:</strong> {JAPAN_READINESS.en.startWindow}
+              </div>
+              <div className="readiness-item">
+                <strong>Visa Status:</strong> {JAPAN_READINESS.en.visa}
+              </div>
+              <div className="readiness-item">
+                <strong>Languages:</strong> {JAPAN_READINESS.en.languages}
+              </div>
+            </div>
+          )}
+
+          <div className="hero-cta-row">
+            <a href="#projects" className="btn-primary">
+              <span>{isJp ? '全16件のSTAR開発実績を見る' : 'Explore All 16 STAR Projects'}</span>
+            </a>
+            <a
+              href={assetUrl(primaryResume.file)}
+              download={primaryResume.downloadName}
+              className="btn-secondary"
+            >
+              <Icon name="download" size={15} />
+              <span>{isJp ? '英文レジュメ (PDF)' : 'Download Master Resume (PDF)'}</span>
+            </a>
+            <a href="#contact" className="btn-outline">
+              <Icon name="mail" size={15} />
+              <span>{isJp ? '面談・連絡する (JST対応)' : 'Reach Out (JST-Ready)'}</span>
+            </a>
+            <a
+              href={PROFILE.githubUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="btn-secondary"
+              aria-label="GitHub Profile"
+            >
+              <Icon name="github" size={15} />
+              <span>GitHub</span>
+            </a>
+          </div>
         </div>
+
+        <aside className="seinen-frame portrait-stage" aria-label={isJp ? 'プロフィール写真' : 'Profile Portrait'}>
+          <div className="portrait-topbar">
+            <span className="badge-pill badge-updating tabular-num">M.S. DS · 3.88 GPA</span>
+            <button
+              type="button"
+              className="shadow-toggle-btn"
+              aria-pressed={shadowVisible}
+              aria-label={isJp ? 'Anime Shadow 背景レイヤー切替' : 'Toggle Anime Shadow Background Layer'}
+              onClick={() => setShadowVisible((v) => !v)}
+            >
+              {isJp
+                ? `アニメ影: ${shadowVisible ? 'ON' : 'OFF'}`
+                : `Anime Shadow: ${shadowVisible ? 'On' : 'Off'}`}
+            </button>
+          </div>
+
+          <div className="portrait-layers">
+            <img
+              src={assetUrl(PROFILE.animeShadow)}
+              alt=""
+              aria-hidden="true"
+              className={`portrait-anime-shadow ${shadowVisible ? '' : 'is-hidden'}`}
+            />
+            <img
+              src={assetUrl(PROFILE.photo)}
+              alt="Hardik Chemburkar — AI / ML Engineer and Data Scientist"
+              className="portrait-real-photo"
+            />
+          </div>
+
+          <div className="portrait-caption">
+            <span>{isJp ? 'ムンバイ → 日本赴任準備可' : 'Mumbai, India → Japan Ready'}</span>
+            <span className="tabular-num">Edge AI · RAG · BI</span>
+          </div>
+        </aside>
       </div>
     </section>
   )
