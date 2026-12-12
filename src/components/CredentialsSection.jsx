@@ -140,6 +140,8 @@ export function CredentialsSection({ lang = 'en' }) {
               <img
                 src={assetUrl(OCI_SPOTLIGHT.badgeImage)}
                 alt="Oracle Cloud Infrastructure 2025 Certified Data Science Professional Official Badge"
+                width="502"
+                height="282"
                 className="oci-badge-img"
               />
               <div>

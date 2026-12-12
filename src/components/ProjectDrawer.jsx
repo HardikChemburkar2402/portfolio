@@ -1,26 +1,56 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { PROFILE } from '../data/profileData.js'
 import { assetUrl } from '../utils/assetUrl.js'
 import { Icon } from './Icons.jsx'
 
 export function ProjectDrawer({ project, lang = 'en', onClose }) {
   const isJp = lang === 'jp'
+  const panelRef = useRef(null)
+  const closeBtnRef = useRef(null)
 
   useEffect(() => {
     if (!project) return
+    const previousFocus = document.activeElement
     const prevOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
+
+    if (closeBtnRef.current) {
+      closeBtnRef.current.focus()
+    }
+
     const onKeyDown = (e) => {
-      if (e.key === 'Escape') onClose()
+      if (e.key === 'Escape') {
+        onClose()
+      }
     }
     document.addEventListener('keydown', onKeyDown)
     return () => {
       document.body.style.overflow = prevOverflow
       document.removeEventListener('keydown', onKeyDown)
+      if (previousFocus && typeof previousFocus.focus === 'function') {
+        previousFocus.focus()
+      }
     }
   }, [project, onClose])
 
   if (!project) return null
+
+  const handlePanelKeyDown = (e) => {
+    if (e.key !== 'Tab' || !panelRef.current) return
+    const focusables = Array.from(
+      panelRef.current.querySelectorAll('a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'),
+    )
+    if (focusables.length === 0) return
+    const first = focusables[0]
+    const last = focusables[focusables.length - 1]
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault()
+      last.focus()
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault()
+      first.focus()
+    }
+  }
 
   const copy = isJp ? project.jp : project.en
   const starRows = [
@@ -42,10 +72,12 @@ export function ProjectDrawer({ project, lang = 'en', onClose }) {
       }}
     >
       <div
+        ref={panelRef}
         className="drawer-panel"
         role="dialog"
         aria-modal="true"
         aria-labelledby="drawer-project-title"
+        onKeyDown={handlePanelKeyDown}
       >
         <div className="drawer-header">
           <div>
@@ -56,6 +88,7 @@ export function ProjectDrawer({ project, lang = 'en', onClose }) {
             <p style={{ margin: 0, fontSize: '14px', color: 'var(--ink-muted)', fontWeight: 600 }}>{copy.subtitle}</p>
           </div>
           <button
+            ref={closeBtnRef}
             type="button"
             className="btn-secondary"
             onClick={onClose}
@@ -66,7 +99,13 @@ export function ProjectDrawer({ project, lang = 'en', onClose }) {
         </div>
 
         <div className="project-thumb-wrap" style={{ borderRadius: 'var(--radius-md)', border: '1px solid var(--line-strong)' }}>
-          <img src={assetUrl(project.thumbnail)} alt={copy.title} className="project-thumb" />
+          <img
+            src={assetUrl(project.thumbnail)}
+            alt={copy.title}
+            width="960"
+            height="600"
+            className="project-thumb"
+          />
           <div className="project-metric-overlay">
             <span className="project-metric-val tabular-num">{project.metric.value}</span>
             <span className="project-metric-unit">{isJp ? project.metric.unit.jp : project.metric.unit.en}</span>

@@ -15,7 +15,14 @@ function ProjectCard({ project, lang, onSelect, onTagClick }) {
   return (
     <article className="project-card" data-testid="project-card">
       <div className="project-thumb-wrap">
-        <img src={assetUrl(project.thumbnail)} alt={copy.title} className="project-thumb" loading="lazy" />
+        <img
+          src={assetUrl(project.thumbnail)}
+          alt={copy.title}
+          width="960"
+          height="600"
+          className="project-thumb"
+          loading="lazy"
+        />
         <span className="project-period-chip">{project.period}</span>
         <div className="project-metric-overlay">
           <span className="project-metric-val tabular-num">{project.metric.value}</span>

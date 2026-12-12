@@ -141,12 +141,16 @@ export function Hero({ lang = 'en' }) {
             <img
               src={assetUrl(PROFILE.animeShadow)}
               alt=""
+              width="720"
+              height="960"
               aria-hidden="true"
               className={`portrait-anime-shadow ${shadowVisible ? '' : 'is-hidden'}`}
             />
             <img
               src={assetUrl(PROFILE.photo)}
               alt="Hardik Chemburkar — AI / ML Engineer and Data Scientist"
+              width="720"
+              height="1067"
               className="portrait-real-photo"
             />
           </div>

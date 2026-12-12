@@ -5,13 +5,13 @@ const STORAGE_KEY = 'hc_portfolio_lang'
 function parseUrlLang(search) {
   try {
     const params = new URLSearchParams(search || '')
+    if (!params.has('lang')) return null
     const raw = (params.get('lang') || '').trim().toLowerCase()
     if (raw === 'jp' || raw === 'ja') return 'jp'
-    if (raw === 'en') return 'en'
+    return 'en'
   } catch {
-    // ignore malformed search string
+    return null
   }
-  return null
 }
 
 function readStoredLang() {
@@ -56,7 +56,7 @@ export function useLocale() {
         }
         window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`)
       } catch {
-        // ignore URL update issues in non-standard environments
+        // ignore URL update issues
       }
     }
   }, [])

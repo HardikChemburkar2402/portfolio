@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { PROFILE, CONTACT_CONFIG, RESUMES } from '../data/profileData.js'
 import { assetUrl } from '../utils/assetUrl.js'
 import { Icon } from './Icons.jsx'
@@ -9,6 +9,10 @@ export function ContactSection({ lang = 'en' }) {
   const [tplLang, setTplLang] = useState(isJp ? 'jp' : 'en')
   const [selectedWindow, setSelectedWindow] = useState(CONTACT_CONFIG.jstWindows[1].id)
   const [copyStatus, setCopyStatus] = useState('')
+
+  useEffect(() => {
+    setTplLang(lang === 'jp' ? 'jp' : 'en')
+  }, [lang])
 
   const activeTemplate = CONTACT_CONFIG.templates[tplLang] || CONTACT_CONFIG.templates.en
   const encodedSubj = encodeURIComponent(activeTemplate.subject)
