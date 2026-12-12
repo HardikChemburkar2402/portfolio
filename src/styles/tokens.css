@@ -1,0 +1,79 @@
+/* ==========================================================================
+   Dual-Persona Design Tokens
+   - [data-mode="en"]: Editorial Seinen Minimal (Daylight Slate · Sumi Ink · Shinkai Cobalt)
+   - [data-mode="jp"]: Ai-iro Shokumu Structure (Washi Paper · Deep Indigo · Hanko Vermilion)
+   ========================================================================== */
+
+:root,
+html[data-mode='en'] {
+  --font-sans: 'Plus Jakarta Sans', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --bg-canvas: #f6f8fc;
+  --bg-surface: #ffffff;
+  --bg-subtle: #eef2f8;
+  --bg-elevated: #ffffff;
+
+  --ink-strong: #0f172a;
+  --ink-body: #273449;
+  --ink-muted: #52627a;
+
+  --line-subtle: #dce3ee;
+  --line-strong: #b9c5d8;
+  --line-ink: #0f172a;
+
+  --accent: #1d4ed8;
+  --accent-strong: #1e3a8a;
+  --accent-soft: #e6effe;
+  --accent-ink: #ffffff;
+
+  --seal: #b93829;
+  --seal-soft: #fdecea;
+  --positive: #157347;
+  --positive-soft: #e6f4ed;
+
+  --screentone-dot: rgba(29, 78, 216, 0.065);
+  --shadow-offset: 0 10px 28px -12px rgba(15, 23, 42, 0.12), 0 2px 6px -1px rgba(15, 23, 42, 0.05);
+  --shadow-dialog: 0 24px 60px -16px rgba(15, 23, 42, 0.26);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  --body-lh: 1.62;
+  --container-max: 1220px;
+  --section-gap: clamp(64px, 7vw, 104px);
+}
+
+html[data-mode='jp'] {
+  --font-sans: 'Noto Sans JP', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --bg-canvas: #fafbfd;
+  --bg-surface: #ffffff;
+  --bg-subtle: #eff3f8;
+  --bg-elevated: #ffffff;
+
+  --ink-strong: #122033;
+  --ink-body: #253347;
+  --ink-muted: #4e5e73;
+
+  --line-subtle: #d5dde8;
+  --line-strong: #9fb0c7;
+  --line-ink: #1e3a5f;
+
+  --accent: #1e3a5f;
+  --accent-strong: #142842;
+  --accent-soft: #e7eef7;
+  --accent-ink: #ffffff;
+
+  --seal: #c43c29;
+  --seal-soft: #fdf0ee;
+
+  --screentone-dot: rgba(30, 58, 95, 0.055);
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  --body-lh: 1.82;
+  --section-gap: clamp(56px, 6vw, 88px);
+}
