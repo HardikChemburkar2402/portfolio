@@ -858,6 +858,8 @@ textarea {
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
   transition: border-color 0.18s ease-out, box-shadow 0.18s ease-out;
 }
 .project-card:hover {
@@ -1077,6 +1079,8 @@ textarea {
   display: flex;
   flex-direction: column;
   gap: 14px;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .comp-top {
@@ -1313,6 +1317,13 @@ textarea {
   }
   .site-header .btn-primary {
     white-space: nowrap;
+  }
+  .badge-pill {
+    white-space: normal;
+    line-height: 1.35;
+  }
+  .comp-card {
+    padding: 18px 16px;
   }
 }
 

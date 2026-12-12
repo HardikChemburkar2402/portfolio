@@ -87,6 +87,7 @@ describe('Final Review & Visual Audit Fixes (RED -> GREEN)', () => {
     expect(css).toMatch(/\.drawer-panel\s+\.project-thumb-wrap[\s\S]*?flex-shrink:\s*0/)
     expect(css).toMatch(/\.hero-grid[\s\S]*?align-items:\s*start/)
     expect(css).toMatch(/\.shokumu-table[\s\S]*?table-layout:\s*fixed/)
+    expect(css).toMatch(/\.comp-card[\s\S]*?min-width:\s*0[\s\S]*?overflow-wrap:\s*anywhere/)
     expect(css).toMatch(/@media\s*\(max-width:\s*540px\)/)
   })
 })
