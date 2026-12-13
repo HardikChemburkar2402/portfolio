@@ -8,7 +8,7 @@ export function ContactSection({ lang = 'en' }) {
   const [activeTab, setActiveTab] = useState('email')
   const [tplLang, setTplLang] = useState(isJp ? 'jp' : 'en')
   const [selectedWindow, setSelectedWindow] = useState(CONTACT_CONFIG.jstWindows[1].id)
-  const [copyStatus, setCopyStatus] = useState('')
+  const [copyState, setCopyState] = useState(null) // null | 'copied' | 'fallback'
 
   useEffect(() => {
     setTplLang(lang === 'jp' ? 'jp' : 'en')
@@ -42,20 +42,12 @@ export function ContactSection({ lang = 'en' }) {
     try {
       if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
         await navigator.clipboard.writeText(CONTACT_CONFIG.email)
-        setCopyStatus(
-          isJp
-            ? `コピーしました: ${CONTACT_CONFIG.email}`
-            : `Copied to clipboard: ${CONTACT_CONFIG.email}`,
-        )
+        setCopyState('copied')
         return
       }
       throw new Error('Clipboard API unavailable')
     } catch {
-      setCopyStatus(
-        isJp
-          ? `手動コピー用アドレス: ${CONTACT_CONFIG.email}`
-          : `Direct work email: ${CONTACT_CONFIG.email}`,
-      )
+      setCopyState('fallback')
     }
   }
 
@@ -65,16 +57,17 @@ export function ContactSection({ lang = 'en' }) {
         <div className="section-header">
           <div>
             <h2 className="section-title">
-              {isJp
-                ? '採用ご担当者様へ — お問い合わせ・カジュアル面談（日本時間JST対応）'
-                : 'Reach Out & Collaborate (Japan-Ready Outreach Toggles)'}
+              {isJp ? 'お問い合わせ・カジュアル面談' : 'Contact'}
             </h2>
             <p className="section-desc">
               {isJp
-                ? '日本の企業様が最も連絡しやすいよう「日本語ビジネスメール作成」「15分Google Meet面談予約（日本時間JST枠）」「LinkedIn直接メッセージ」の3つの窓口を用意しています。'
-                : 'Pick whichever channel fits your team’s workflow: 1-click Gmail / email with bilingual recruiter templates, a 15-minute Google Meet slot in Japan Standard Time (JST), or LinkedIn DM.'}
+                ? 'メール（日本語テンプレ対応）、15分Google Meet（日本時間JST対応）、LINE公式QR、またはLinkedInよりお気軽にご連絡ください。'
+                : 'Reach out via Gmail (with 1-click EN / JP templates), schedule a 15-minute Google Meet in JST, connect directly on LINE, or message me on LinkedIn.'}
             </p>
           </div>
+          <span className="manga-vol-stamp tabular-num" aria-hidden="true">
+            VOL.05 // CONNECT
+          </span>
         </div>
 
         <div className="seinen-frame contact-hub">
@@ -87,7 +80,7 @@ export function ContactSection({ lang = 'en' }) {
               onClick={() => setActiveTab('email')}
             >
               <Icon name="mail" size={16} />
-              <span>{isJp ? '1. Gmail / ビジネスメール送信' : '1. Work Gmail & Quick Template'}</span>
+              <span>{isJp ? '1. Gmail / ビジネスメール' : '1. Work Gmail & Template'}</span>
             </button>
 
             <button
@@ -98,7 +91,17 @@ export function ContactSection({ lang = 'en' }) {
               onClick={() => setActiveTab('meet')}
             >
               <Icon name="calendar" size={16} />
-              <span>{isJp ? '2. 15分 Google Meet 面談 (JST)' : '2. 15-Min Intro Call (JST / UTC+9)'}</span>
+              <span>{isJp ? '2. 15分 Google Meet (JST)' : '2. 15-Min Intro Call (JST)'}</span>
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'line'}
+              className="contact-tab-btn is-line-tab"
+              onClick={() => setActiveTab('line')}
+            >
+              <span>{isJp ? '3. LINE（QR・直接連絡）' : '3. LINE (QR & Chat)'}</span>
             </button>
 
             <button
@@ -109,7 +112,7 @@ export function ContactSection({ lang = 'en' }) {
               onClick={() => setActiveTab('direct')}
             >
               <Icon name="linkedin" size={16} />
-              <span>{isJp ? '3. LinkedIn / GitHub 直接連絡' : '3. LinkedIn DM & Profiles'}</span>
+              <span>{isJp ? '4. LinkedIn / GitHub' : '4. LinkedIn & Profiles'}</span>
             </button>
           </div>
 
@@ -153,9 +156,9 @@ export function ContactSection({ lang = 'en' }) {
               />
 
               <div className="project-actions" style={{ marginTop: '14px' }}>
-                <a href={gmailUrl} target="_blank" rel="noreferrer" className="btn-primary">
+                <a href={gmailUrl} target="_blank" rel="noopener noreferrer" className="btn-primary">
                   <Icon name="mail" size={15} />
-                  <span>{isJp ? 'Gmailで作成画面を開く (Open in Gmail)' : 'Open in Gmail'}</span>
+                  <span>{isJp ? 'Gmailで作成画面を開く' : 'Open in Gmail'}</span>
                 </a>
                 <a href={mailtoUrl} className="btn-secondary">
                   <Icon name="external" size={15} />
@@ -163,13 +166,20 @@ export function ContactSection({ lang = 'en' }) {
                 </a>
                 <button type="button" className="btn-outline" onClick={handleCopyEmail}>
                   <Icon name="copy" size={15} />
-                  <span>{isJp ? 'メールアドレスをコピー (Copy Email)' : 'Copy Email'}</span>
+                  <span>{isJp ? 'メールアドレスをコピー' : 'Copy Email'}</span>
                 </button>
               </div>
 
-              {copyStatus && (
-                <p role="status" style={{ margin: '10px 0 0', fontSize: '13px', fontWeight: 700, color: 'var(--positive)' }}>
-                  <Icon name="check" size={14} /> {copyStatus}
+              {copyState && (
+                <p role="status" style={{ margin: '10px 0 0', fontSize: '13px', fontWeight: 700, color: copyState === 'copied' ? 'var(--positive)' : 'var(--accent)' }}>
+                  {copyState === 'copied' && <Icon name="check" size={14} />}{' '}
+                  {copyState === 'copied'
+                    ? isJp
+                      ? `コピーしました: ${CONTACT_CONFIG.email}`
+                      : `Copied to clipboard: ${CONTACT_CONFIG.email}`
+                    : isJp
+                      ? `連絡先アドレス: ${CONTACT_CONFIG.email}`
+                      : `Direct work email: ${CONTACT_CONFIG.email}`}
                 </p>
               )}
             </div>
@@ -201,7 +211,7 @@ export function ContactSection({ lang = 'en' }) {
                 <a
                   href={meetHref}
                   target={CONTACT_CONFIG.calendarBookingUrl ? '_blank' : undefined}
-                  rel={CONTACT_CONFIG.calendarBookingUrl ? 'noreferrer' : undefined}
+                  rel={CONTACT_CONFIG.calendarBookingUrl ? 'noopener noreferrer' : undefined}
                   className="btn-primary"
                 >
                   <Icon name="calendar" size={15} />
@@ -219,35 +229,97 @@ export function ContactSection({ lang = 'en' }) {
             </div>
           )}
 
+          {activeTab === 'line' && (
+            <div role="tabpanel" className="line-connect-panel">
+              <div className="line-qr-card">
+                <img
+                  src={assetUrl(CONTACT_CONFIG.lineQrImage)}
+                  alt={isJp ? 'Hardik Chemburkar LINE QRコード' : 'Hardik Chemburkar LINE QR Code'}
+                  width="200"
+                  height="200"
+                  className="line-qr-img"
+                />
+              </div>
+              <div className="line-connect-info">
+                <span className="badge-pill badge-line">LINE Official Quick Connect</span>
+                <h3 style={{ margin: '10px 0 6px', fontSize: '20px', fontWeight: 800, color: 'var(--ink-strong)' }}>
+                  {isJp
+                    ? 'LINEでのスピーディーなご連絡・日程調整に対応'
+                    : 'Instant Messaging & Scheduling on LINE'}
+                </h3>
+                <p style={{ margin: '0 0 14px', fontSize: '14.5px', color: 'var(--ink-body)', maxWidth: '56ch' }}>
+                  {isJp
+                    ? 'スマートフォンで左のQRコードを読み取るか、下のボタンから直接友だち追加・メッセージ送信が可能です。日本の採用ご担当者様・エージェント様との迅速な連絡に対応しております。'
+                    : 'Scan the QR code with the LINE app or click below to connect directly—ideal for fast interview coordination with teams and recruiters across Japan.'}
+                </p>
+                <div className="project-actions">
+                  <a
+                    href={CONTACT_CONFIG.lineContactUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-line"
+                  >
+                    <Icon name="external" size={15} />
+                    <span>{isJp ? 'LINEで友だち追加・連絡する' : 'Connect on LINE'}</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          )}
+
           {activeTab === 'direct' && (
             <div role="tabpanel">
               <p style={{ margin: '0 0 14px', fontSize: '14.5px', color: 'var(--ink-body)' }}>
                 {isJp
-                  ? 'LinkedInのダイレクトメッセージは24時間以内に返信いたします。GitHubおよびHugging Faceの公開コード・モデルも以下よりご確認いただけます。'
-                  : 'LinkedIn Direct Message is the fastest async chat channel for recruiters in Tokyo—I respond within 24 hours.'}
+                  ? 'LinkedInおよびLINEのダイレクトメッセージは24時間以内に返信いたします。GitHubおよびHugging Faceの公開コード・モデルも以下よりご確認いただけます。'
+                  : 'LinkedIn Direct Message and LINE are my fastest async channels for recruiters in Tokyo—I respond within 24 hours.'}
               </p>
               <div className="project-actions">
-                <a href={CONTACT_CONFIG.linkedinUrl} target="_blank" rel="noreferrer" className="btn-primary">
+                <a
+                  href={CONTACT_CONFIG.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-primary"
+                >
                   <Icon name="linkedin" size={15} />
                   <span>{isJp ? 'LinkedInでメッセージを送る' : 'Message on LinkedIn'}</span>
                 </a>
-                <a href={CONTACT_CONFIG.githubUrl} target="_blank" rel="noreferrer" className="btn-secondary">
+                <a
+                  href={CONTACT_CONFIG.lineContactUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-line"
+                >
+                  <Icon name="external" size={15} />
+                  <span>{isJp ? 'LINEで連絡する' : 'Chat on LINE'}</span>
+                </a>
+                <a
+                  href={CONTACT_CONFIG.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-secondary"
+                >
                   <Icon name="github" size={15} />
                   <span>GitHub (@HardikChemburkar2402)</span>
                 </a>
-                <a href={PROFILE.huggingfaceUrl} target="_blank" rel="noreferrer" className="btn-secondary">
+                <a
+                  href={PROFILE.huggingfaceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-secondary"
+                >
                   <Icon name="huggingface" size={15} />
                   <span>Hugging Face (@hxrdik24)</span>
                 </a>
-                <a href={CONTACT_CONFIG.kaggleUrl} target="_blank" rel="noreferrer" className="btn-secondary">
+                <a
+                  href={CONTACT_CONFIG.kaggleUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-secondary"
+                >
                   <Icon name="external" size={15} />
                   <span>Kaggle</span>
                 </a>
-                {CONTACT_CONFIG.lineContactUrl && (
-                  <a href={CONTACT_CONFIG.lineContactUrl} target="_blank" rel="noreferrer" className="btn-outline">
-                    <span>LINE</span>
-                  </a>
-                )}
               </div>
             </div>
           )}
@@ -259,7 +331,7 @@ export function ContactSection({ lang = 'en' }) {
               <strong style={{ color: 'var(--ink-strong)' }}>
                 {PROFILE.name} ({PROFILE.katakana})
               </strong>{' '}
-              · M.S. Data Science, University of Arizona ·{' '}
+              · {isJp ? 'アリゾナ大学大学院 データサイエンス修士' : 'M.S. Data Science, University of Arizona'} ·{' '}
               <a href={assetUrl(RESUMES[0].file)} download={RESUMES[0].downloadName} style={{ textDecoration: 'underline' }}>
                 {isJp ? '英文レジュメPDF' : 'Download Master Resume PDF'}
               </a>

@@ -5,11 +5,11 @@ import { Icon } from './Icons.jsx'
 
 const NAV_ITEMS = [
   { id: 'overview', en: 'Overview', jp: '職務要約' },
-  { id: 'skills', en: 'Skills', jp: '技術・強み' },
-  { id: 'projects', en: 'Projects (16)', jp: '開発実績 (16)' },
+  { id: 'skills', en: 'Skills', jp: 'スキル' },
+  { id: 'projects', en: 'Projects', jp: 'プロジェクト' },
   { id: 'competitions', en: 'Competitions', jp: 'コンペ実績' },
-  { id: 'credentials', en: 'Experience & OCI', jp: '経歴・資格・論文' },
-  { id: 'contact', en: 'Contact', jp: 'お問い合わせ' },
+  { id: 'credentials', en: 'Experience', jp: '経歴・資格' },
+  { id: 'contact', en: 'Contact', jp: '連絡先' },
 ]
 
 export function Header({ lang = 'en', onToggleLang }) {

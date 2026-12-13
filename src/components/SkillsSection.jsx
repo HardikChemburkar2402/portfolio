@@ -9,16 +9,17 @@ export function SkillsSection({ lang = 'en' }) {
         <div className="section-header">
           <div>
             <h2 className="section-title">
-              {isJp
-                ? '技術スキル＆現場で信頼されるソフトスキル'
-                : 'Technical Architecture & Evidence-Backed Soft Skills'}
+              {isJp ? 'スキル・強み' : 'Skills'}
             </h2>
             <p className="section-desc">
               {isJp
                 ? 'モデル精度だけでなく、チーム協調・非技術部門への説明力・オフライン現場での堅牢な実装力を具体的実績とともに示します。'
-                : 'What hiring managers need to know in 10 seconds: every core tool I ship with, paired with concrete proof of how I lead teams and communicate business impact.'}
+                : 'Technical stack paired with real examples of team coordination, clear communication, and reliable execution.'}
             </p>
           </div>
+          <span className="manga-vol-stamp tabular-num" aria-hidden="true">
+            VOL.01 // SKILLS
+          </span>
         </div>
 
         <div className="skills-layout">

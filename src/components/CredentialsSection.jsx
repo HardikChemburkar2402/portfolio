@@ -19,16 +19,17 @@ export function CredentialsSection({ lang = 'en' }) {
         <div className="section-header">
           <div>
             <h2 className="section-title">
-              {isJp
-                ? '実務インターン・大学院研究・Oracle公式認定・査読論文'
-                : 'Experience, Graduate Research, Verified OCI Badge & Publications'}
+              {isJp ? '経歴・資格・論文' : 'Experience & Credentials'}
             </h2>
             <p className="section-desc">
               {isJp
                 ? '日本の職務経歴書基準に沿って「企業インターン・組織運営経験」と「大学院研究実績」を明確に区分し、公式資格と査読論文を掲載しています。'
-                : 'Structured transparently for both global teams and Japanese HR screening: separating industry internships and leadership from University of Arizona graduate research.'}
+                : 'Industry internships, graduate research at the University of Arizona, verified Oracle Cloud Data Science badge, and peer-reviewed papers.'}
             </p>
           </div>
+          <span className="manga-vol-stamp tabular-num" aria-hidden="true">
+            VOL.04 // RECORD
+          </span>
         </div>
 
         <div className="credentials-grid">
@@ -158,7 +159,7 @@ export function CredentialsSection({ lang = 'en' }) {
                 <a
                   href={OCI_SPOTLIGHT.verifyUrl}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="btn-primary"
                 >
                   <Icon name="external" size={15} />
@@ -209,7 +210,7 @@ export function CredentialsSection({ lang = 'en' }) {
                   <a
                     href={cert.url}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="btn-secondary"
                     style={{ minHeight: '32px', padding: '4px 10px', fontSize: '12px' }}
                   >

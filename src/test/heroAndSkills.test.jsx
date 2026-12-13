@@ -1,10 +1,10 @@
 import { describe, it, expect } from 'vitest'
-import { render, screen, fireEvent } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import { Hero } from '../components/Hero.jsx'
 import { SkillsSection } from '../components/SkillsSection.jsx'
 
-describe('Dual-Persona 10-Second Hero & Portrait Shadow Layer', () => {
-  it('renders EN 10-second editorial hero with 4 bold metrics, Japan readiness, and real photo + anime shadow layer', () => {
+describe('Dual-Persona 10-Second Hero & Skills Matrix', () => {
+  it('renders EN 10-second hero with 4 manga-impact metrics, Japan readiness, and real photo over poster name', () => {
     render(<Hero lang="en" />)
 
     expect(screen.getByText(/AI \/ ML Engineer/i)).toBeInTheDocument()
@@ -14,22 +14,9 @@ describe('Dual-Persona 10-Second Hero & Portrait Shadow Layer', () => {
     expect(screen.getByText('3')).toBeInTheDocument()
     expect(screen.getByText(/Upon CoE \(Visa\) Issuance/i)).toBeInTheDocument()
 
-    // Real photo is always foreground; anime layer is behind it as shadow
     const realImg = screen.getByAltText(/Hardik Chemburkar/i)
     expect(realImg).toHaveAttribute('src', expect.stringContaining('hardik-photo.png'))
-
-    const shadowToggle = screen.getByRole('button', { name: /Anime Shadow/i })
-    expect(shadowToggle).toHaveAttribute('aria-pressed', 'true')
-    const shadowImg = document.querySelector('.portrait-anime-shadow')
-    expect(shadowImg).not.toBeNull()
-    expect(shadowImg.getAttribute('src')).toContain('hardik-anime.png')
-    expect(shadowImg.classList.contains('is-hidden')).toBe(false)
-
-    // Toggling hides only the background shadow while real photo stays intact
-    fireEvent.click(shadowToggle)
-    expect(shadowToggle).toHaveAttribute('aria-pressed', 'false')
-    expect(shadowImg.classList.contains('is-hidden')).toBe(true)
-    expect(realImg).toHaveAttribute('src', expect.stringContaining('hardik-photo.png'))
+    expect(document.querySelector('.portrait-anime-shadow')).toBeNull()
   })
 
   it('switches structural layout in JP mode to Shokumu Keirekisho executive specification table', () => {

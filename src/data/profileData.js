@@ -8,7 +8,7 @@ export const PROFILE = {
   huggingfaceUrl: 'https://huggingface.co/hxrdik24/nn-sentiment-analysis',
   kaggleUrl: 'https://www.kaggle.com/hardikchemburkar',
   photo: 'assets/hardik-photo.png',
-  animeShadow: 'assets/hardik-anime.png',
+  japanBg: 'assets/japan-studio-bg.jpg',
   en: {
     roleHeadline: 'AI / ML Engineer · Data Scientist · Data Analyst',
     heroThesis:
@@ -30,21 +30,25 @@ export const PROFILE = {
 export const HERO_METRICS = [
   {
     value: '490,482',
+    sfx: { en: 'MAX SCALE!!', jp: '圧倒的規模!!' },
     en: { unit: 'Papers Indexed in RAG', detail: '10 GB BioBERT ChromaDB · 92%+ cosine similarity' },
     jp: { unit: '論文RAG検索基盤構築', detail: '10GB BioBERTベクトルDB・類似度92%超' },
   },
   {
     value: '~90%',
+    sfx: { en: 'ZERO CLOUD!', jp: '完全オフライン!' },
     en: { unit: 'Offline Edge-AI Accuracy', detail: 'Quantized TFLite CNN on Google Coral TPU (35% → 82%+ field jump)' },
     jp: { unit: 'エッジAI検証精度', detail: 'Coral TPUオフライン推論・現場検出率35%→82%改善' },
   },
   {
     value: '0.85',
+    sfx: { en: 'BENCHMARK!', jp: 'コンペ実績!' },
     en: { unit: 'CodaBench Micro-F1', detail: 'Scratch Keras CNN/RNN on 3,110 unseen 7-label test dialogues' },
     jp: { unit: 'CodaBench Micro-F1', detail: '未学習対話3,110件・7ラベル感情分類コンペ実績' },
   },
   {
     value: '3',
+    sfx: { en: '2× 1ST AUTHOR!', jp: '筆頭著者2本!' },
     en: { unit: 'Peer-Reviewed Papers', detail: 'First author on 2 Edge-AI agriculture papers + OCI 2025 Certified' },
     jp: { unit: '査読付き論文出版', detail: 'うち筆頭著者2本（エッジAI農業）・OCI 2025認定資格保有' },
   },
@@ -605,7 +609,8 @@ export const CONTACT_CONFIG = {
   githubUrl: 'https://github.com/HardikChemburkar2402',
   kaggleUrl: 'https://www.kaggle.com/hardikchemburkar',
   calendarBookingUrl: '',
-  lineContactUrl: '',
+  lineContactUrl: 'https://line.me/ti/p/XCU7x58v4t',
+  lineQrImage: 'assets/line-qr.png',
   jstWindows: [
     {
       id: 'morning-jst',

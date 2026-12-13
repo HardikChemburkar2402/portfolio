@@ -27,7 +27,7 @@ describe('Final Review & Visual Audit Fixes (RED -> GREEN)', () => {
 
   it('auto-focuses inside ProjectDrawer, traps Tab focus within dialog, and restores opener focus on close', () => {
     render(<ProjectsSection lang="en" />)
-    const opener = screen.getAllByRole('button', { name: /Full STAR Case Study/i })[0]
+    const opener = screen.getAllByRole('button', { name: /Read in detail/i })[0]
     opener.focus()
     expect(document.activeElement).toBe(opener)
 
@@ -73,7 +73,8 @@ describe('Final Review & Visual Audit Fixes (RED -> GREEN)', () => {
     const assetsDir = path.resolve(process.cwd(), 'public', 'assets')
     const checkFiles = [
       path.join(assetsDir, 'hardik-photo.png'),
-      path.join(assetsDir, 'hardik-anime.png'),
+      path.join(assetsDir, 'japan-studio-bg.jpg'),
+      path.join(assetsDir, 'line-qr.png'),
       ...fs.readdirSync(path.join(assetsDir, 'projects')).map((f) => path.join(assetsDir, 'projects', f)),
     ]
     for (const file of checkFiles) {

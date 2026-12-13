@@ -60,9 +60,10 @@ export function ProjectDrawer({ project, lang = 'en', onClose }) {
     { key: isJp ? '定量的成果・価値 (Result)' : 'Result & Business Impact', text: copy.star.result, isResult: true },
   ]
 
-  const walkthroughMailto = `mailto:${PROFILE.email}?subject=${encodeURIComponent(
-    `Code Walkthrough Request: ${project.en.title}`,
-  )}`
+  const walkthroughSubject = isJp
+    ? `【設計・コード解説面談のご相談】${project.jp.title}`
+    : `Code Walkthrough Request: ${project.en.title}`
+  const walkthroughMailto = `mailto:${PROFILE.email}?subject=${encodeURIComponent(walkthroughSubject)}`
 
   return (
     <div
@@ -144,19 +145,19 @@ export function ProjectDrawer({ project, lang = 'en', onClose }) {
 
         <div className="project-actions">
           {project.links.github && (
-            <a href={project.links.github} target="_blank" rel="noreferrer" className="btn-primary">
+            <a href={project.links.github} target="_blank" rel="noopener noreferrer" className="btn-primary">
               <Icon name="github" size={15} />
               <span>{isJp ? 'GitHubリポジトリ' : 'View on GitHub'}</span>
             </a>
           )}
           {project.links.live && (
-            <a href={project.links.live} target="_blank" rel="noreferrer" className="btn-outline">
+            <a href={project.links.live} target="_blank" rel="noopener noreferrer" className="btn-outline">
               <Icon name="external" size={15} />
               <span>{isJp ? '公開ダッシュボードを見る' : 'Open Live Dashboard'}</span>
             </a>
           )}
           {project.links.huggingface && (
-            <a href={project.links.huggingface} target="_blank" rel="noreferrer" className="btn-secondary">
+            <a href={project.links.huggingface} target="_blank" rel="noopener noreferrer" className="btn-secondary">
               <Icon name="huggingface" size={15} />
               <span>Hugging Face Model</span>
             </a>

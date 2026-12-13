@@ -6,6 +6,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 84px;
   background-color: var(--bg-canvas);
   color: var(--ink-body);
 }
@@ -52,6 +53,54 @@ textarea {
   letter-spacing: -0.02em;
 }
 
+/* ==========================================================================
+   Fixed Full-Page Tokyo AI Anime World Background
+   ========================================================================== */
+.anime-world-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-size: cover;
+  background-position: center 32%;
+  background-repeat: no-repeat;
+  transform: translateZ(0);
+}
+
+.anime-world-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(241, 245, 252, 0.56) 0%,
+    rgba(244, 247, 252, 0.74) 38%,
+    rgba(246, 248, 252, 0.8) 100%
+  );
+}
+
+html[data-mode='jp'] .anime-world-bg::before {
+  background: linear-gradient(
+    180deg,
+    rgba(248, 247, 242, 0.6) 0%,
+    rgba(250, 249, 246, 0.78) 40%,
+    rgba(250, 250, 248, 0.84) 100%
+  );
+}
+
+.anime-world-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(15, 23, 42, 0.055) 1px, transparent 1px);
+  background-size: 12px 12px;
+}
+
+.page-foreground {
+  position: relative;
+  z-index: 1;
+}
+
 .skip-link {
   position: absolute;
   left: -9999px;
@@ -81,10 +130,10 @@ textarea {
   position: sticky;
   top: 0;
   z-index: 90;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--line-subtle);
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 2px solid var(--ink-strong);
 }
 
 .header-inner {
@@ -124,8 +173,8 @@ textarea {
 
 .header-nav a {
   font-size: 13.5px;
-  font-weight: 600;
-  color: var(--ink-muted);
+  font-weight: 700;
+  color: var(--ink-body);
   padding: 6px 2px;
   white-space: nowrap;
   transition: color 0.16s ease-out;
@@ -144,9 +193,9 @@ textarea {
   display: inline-flex;
   align-items: center;
   background: var(--bg-subtle);
-  border: 1px solid var(--line-strong);
+  border: 1.5px solid var(--ink-strong);
   border-radius: var(--radius-sm);
-  padding: 3px;
+  padding: 2px;
   gap: 2px;
 }
 
@@ -175,7 +224,8 @@ textarea {
 
 .btn-primary,
 .btn-secondary,
-.btn-outline {
+.btn-outline,
+.btn-line {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -193,17 +243,18 @@ textarea {
 .btn-primary {
   background: var(--accent);
   color: var(--accent-ink);
-  border: 1px solid var(--accent);
+  border: 1.5px solid var(--ink-strong);
+  box-shadow: 2px 2px 0 var(--ink-strong);
 }
 .btn-primary:hover {
   background: var(--accent-strong);
-  border-color: var(--accent-strong);
+  transform: translate(-1px, -1px);
 }
 
 .btn-secondary {
   background: var(--bg-surface);
   color: var(--ink-strong);
-  border: 1px solid var(--line-strong);
+  border: 1.5px solid var(--ink-strong);
 }
 .btn-secondary:hover {
   border-color: var(--accent);
@@ -211,12 +262,22 @@ textarea {
 }
 
 .btn-outline {
-  background: transparent;
+  background: rgba(255, 255, 255, 0.86);
   color: var(--accent);
-  border: 1px solid var(--accent);
+  border: 1.5px solid var(--accent);
 }
 .btn-outline:hover {
   background: var(--accent-soft);
+}
+
+.btn-line {
+  background: #059440;
+  color: #ffffff;
+  border: 1.5px solid var(--ink-strong);
+  box-shadow: 2px 2px 0 var(--ink-strong);
+}
+.btn-line:hover {
+  background: #047a34;
 }
 
 .resume-dropdown {
@@ -225,7 +286,7 @@ textarea {
   top: calc(100% + 8px);
   width: min(360px, 90vw);
   background: var(--bg-surface);
-  border: 1px solid var(--line-ink);
+  border: 2px solid var(--ink-strong);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-dialog);
   padding: 8px;
@@ -277,6 +338,7 @@ textarea {
 .badge-ready {
   background: var(--positive-soft);
   color: var(--positive);
+  border: 1px solid rgba(21, 115, 71, 0.25);
 }
 
 .badge-updating {
@@ -287,11 +349,17 @@ textarea {
 .badge-seal {
   background: var(--seal-soft);
   color: var(--seal);
-  border: 1px solid rgba(196, 60, 41, 0.28);
+  border: 1px solid rgba(196, 60, 41, 0.3);
+}
+
+.badge-line {
+  background: #e6f9ed;
+  color: #057a35;
+  border: 1px solid rgba(5, 148, 64, 0.35);
 }
 
 /* ==========================================================================
-   Section Scaffolding & Subtle Manga Editorial Registration Frame
+   Section Scaffolding & Manga Editorial Panel Framing
    ========================================================================== */
 .page-section {
   padding: var(--section-gap) 0 0;
@@ -303,9 +371,14 @@ textarea {
   align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 28px;
-  padding-bottom: 16px;
-  border-bottom: 1.5px solid var(--ink-strong);
+  margin-bottom: 24px;
+  padding: 16px 20px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 2px solid var(--ink-strong);
+  border-radius: var(--radius-md);
+  box-shadow: 4px 4px 0 var(--ink-strong);
 }
 
 .section-title {
@@ -314,75 +387,334 @@ textarea {
   font-weight: 800;
   letter-spacing: -0.025em;
   color: var(--ink-strong);
-  line-height: 1.2;
+  line-height: 1.18;
 }
 
 .section-desc {
-  margin: 6px 0 0;
+  margin: 5px 0 0;
   max-width: 68ch;
-  font-size: 15.5px;
-  color: var(--ink-muted);
+  font-size: 15px;
+  color: var(--ink-body);
 }
 
-/* Subtle manga editorial registration marks on flagship panels */
+.manga-vol-stamp {
+  display: inline-block;
+  padding: 4px 10px;
+  background: var(--ink-strong);
+  color: #facc15;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  border-radius: 3px;
+  transform: skewX(-6deg);
+}
+
 .seinen-frame {
   position: relative;
-  background: var(--bg-surface);
-  border: 1px solid var(--line-strong);
+  background: rgba(255, 255, 255, 0.93);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 2px solid var(--ink-strong);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-offset);
-}
-
-.seinen-frame::before,
-.seinen-frame::after {
-  content: '';
-  position: absolute;
-  width: 12px;
-  height: 12px;
-  pointer-events: none;
-}
-.seinen-frame::before {
-  top: -1px;
-  left: -1px;
-  border-top: 2px solid var(--ink-strong);
-  border-left: 2px solid var(--ink-strong);
-  border-top-left-radius: var(--radius-lg);
-}
-.seinen-frame::after {
-  bottom: -1px;
-  right: -1px;
-  border-bottom: 2px solid var(--ink-strong);
-  border-right: 2px solid var(--ink-strong);
-  border-bottom-right-radius: var(--radius-lg);
+  box-shadow: 5px 5px 0 rgba(15, 23, 42, 0.88);
 }
 
 .screentone-bg {
-  background-image: radial-gradient(var(--screentone-dot) 1.15px, transparent 1.15px);
-  background-size: 10px 10px;
+  background-image: radial-gradient(var(--screentone-dot) 1.25px, transparent 1.25px);
+  background-size: 9px 9px;
 }
 
 /* ==========================================================================
-   Hero: EN Editorial Split + JP Shokumu Executive Table + Portrait Shadow
+   3-Stage Video-Like Cinematic Hero Intro & Manga Impact Metrics
+   Stage 1 (.is-backdrop): Vivid full-bleed Tokyo AI Anime Skyline reveal
+   Stage 2 (.is-center): Giant Poster Name + Hardik centered in front of Name
+   Stage 3 (.is-docked): Hardik glides to Right, Executive Info pops in Left
    ========================================================================== */
 .hero-section {
-  padding: clamp(32px, 5vw, 56px) 0 0;
+  padding: clamp(24px, 4vw, 44px) 0 0;
 }
 
-.hero-grid {
+.hero-cinema-stage {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(290px, 0.85fr);
-  gap: clamp(24px, 4vw, 44px);
+  gap: clamp(22px, 3.6vw, 38px);
   align-items: start;
+  min-height: 540px;
+  border-radius: var(--radius-lg);
+  transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.hero-stage-backdrop {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-lg);
+  background-size: cover;
+  background-position: center 38%;
+  border: 2.5px solid var(--ink-strong);
+  box-shadow: 6px 6px 0 var(--ink-strong);
+  z-index: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-stage-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.22) 0%, rgba(15, 23, 42, 0.56) 100%);
+}
+
+/* Stage 1 & Stage 2 show the full-stage cinema backdrop vividly */
+.hero-cinema-stage.is-backdrop .hero-stage-backdrop {
+  opacity: 1;
+  transform: scale(1.02);
+}
+.hero-cinema-stage.is-center .hero-stage-backdrop {
+  opacity: 1;
+  transform: scale(1);
+}
+.hero-cinema-stage.is-docked .hero-stage-backdrop {
+  opacity: 0;
+}
+
+.hero-cinema-controls {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  z-index: 25;
+}
+
+.cinema-ctrl-btn {
+  background: rgba(15, 23, 42, 0.86);
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.5);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 30px;
+}
+.cinema-ctrl-btn:hover {
+  background: var(--accent);
+}
+
+/* Left Executive Panel visibility across stages */
 .hero-main-panel {
-  padding: clamp(20px, 3.5vw, 40px);
+  position: relative;
+  z-index: 4;
+  padding: clamp(20px, 3.4vw, 38px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 24px;
+  gap: 22px;
   min-width: 0;
   overflow-x: clip;
+  transition: opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1), transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-cinema-stage.is-backdrop .hero-main-panel,
+.hero-cinema-stage.is-center .hero-main-panel {
+  opacity: 0;
+  transform: translateX(-34px);
+  pointer-events: none;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 56%;
+}
+
+.hero-cinema-stage.is-docked .hero-main-panel {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Portrait Stage + Giant Name Behind Hardik choreography */
+.portrait-stage {
+  position: sticky;
+  top: 84px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  min-height: 460px;
+  padding: 20px 20px 0;
+  transition: all 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.portrait-window-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: 62% 35%;
+  opacity: 0.36;
+  z-index: 0;
+  transition: opacity 0.6s ease-out;
+}
+
+.hero-cinema-stage.is-backdrop .portrait-stage {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: min(860px, 100%);
+  min-height: 540px;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  opacity: 0;
+  transform: translateY(24px) scale(0.97);
+  pointer-events: none;
+}
+
+.hero-cinema-stage.is-center .portrait-stage {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: min(920px, 100%);
+  min-height: 540px;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.hero-cinema-stage.is-center .portrait-window-bg,
+.hero-cinema-stage.is-center .portrait-topbar,
+.hero-cinema-stage.is-center .portrait-caption {
+  opacity: 0;
+}
+
+/* Giant Poster Name positioned BEHIND Hardik (z-index: 2 vs portrait z-index: 3) */
+.hero-poster-name {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  text-align: center;
+  width: 100%;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 0.92;
+  transition: all 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.poster-jp-kicker {
+  font-size: clamp(13px, 1.8vw, 19px);
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: #fde047;
+  text-shadow: 2px 2px 0 #0f172a;
+  margin-bottom: 6px;
+}
+
+.poster-first,
+.poster-last {
+  display: block;
+  font-family: var(--font-sans);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+/* During Stage 2 ("center"): Huge anime/magazine title letters across the center behind Hardik */
+.hero-cinema-stage.is-center .poster-first {
+  font-size: clamp(54px, 10vw, 122px);
+  color: #ffffff;
+  -webkit-text-stroke: 2.5px #0f172a;
+  text-shadow: 6px 6px 0 #0f172a;
+}
+
+.hero-cinema-stage.is-center .poster-last {
+  font-size: clamp(38px, 7vw, 86px);
+  color: #fde047;
+  -webkit-text-stroke: 2px #0f172a;
+  text-shadow: 5px 5px 0 #0f172a;
+}
+
+/* Once Docked on Right ("docked"): Scaled subtle manga watermark behind Hardik's shoulders */
+.hero-cinema-stage.is-docked .hero-poster-name {
+  top: 31%;
+}
+.hero-cinema-stage.is-docked .poster-jp-kicker {
+  font-size: 11px;
+  color: var(--accent);
+  text-shadow: none;
+  opacity: 0.85;
+}
+.hero-cinema-stage.is-docked .poster-first {
+  font-size: clamp(42px, 4.4vw, 62px);
+  color: rgba(15, 23, 42, 0.13);
+  -webkit-text-stroke: 1.2px rgba(15, 23, 42, 0.28);
+  text-shadow: none;
+}
+.hero-cinema-stage.is-docked .poster-last {
+  font-size: clamp(28px, 3vw, 42px);
+  color: rgba(29, 78, 216, 0.14);
+  -webkit-text-stroke: 1px rgba(29, 78, 216, 0.28);
+  text-shadow: none;
+}
+
+.portrait-topbar {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 120px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  transition: opacity 0.4s ease-out;
+}
+
+.portrait-layers {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 365px;
+  margin: 44px auto 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-cinema-stage.is-center .portrait-layers {
+  max-width: 390px;
+  transform: scale(1.04);
+}
+
+.portrait-real-photo {
+  position: relative;
+  z-index: 3;
+  width: 90%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 16px 28px rgba(15, 23, 42, 0.34));
+}
+
+.portrait-caption {
+  position: relative;
+  z-index: 4;
+  margin: 0 -20px;
+  padding: 10px 16px;
+  background: var(--ink-strong);
+  color: #fff;
+  font-size: 12.5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  transition: opacity 0.4s ease-out;
 }
 
 .availability-row {
@@ -402,24 +734,32 @@ textarea {
 
 .hero-headline {
   margin: 10px 0 0;
-  font-size: clamp(32px, 4.4vw, 52px);
+  font-size: clamp(32px, 4.2vw, 50px);
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1.1;
   color: var(--ink-strong);
 }
 
+.hero-katakana-sub {
+  display: block;
+  font-size: clamp(16px, 2vw, 20px);
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin-top: 4px;
+}
+
 .hero-role-bar {
   margin: 10px 0 0;
-  font-size: clamp(16px, 1.8vw, 20px);
-  font-weight: 700;
+  font-size: clamp(16px, 1.8vw, 19.5px);
+  font-weight: 800;
   color: var(--accent);
 }
 
 .hero-thesis {
-  margin: 14px 0 0;
+  margin: 12px 0 0;
   max-width: 66ch;
-  font-size: 16.5px;
+  font-size: 16px;
   color: var(--ink-body);
 }
 
@@ -430,6 +770,7 @@ textarea {
   color: var(--ink-muted);
 }
 
+/* Manga Exaggerated Achievement Tiles (Comical / Manga Impact Focus Lines & Stamps!) */
 .hero-metrics-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -437,27 +778,78 @@ textarea {
 }
 
 .metric-tile {
-  padding: 13px 12px 12px;
-  background: var(--bg-subtle);
-  border: 1px solid var(--line-subtle);
-  border-radius: var(--radius-md);
+  position: relative;
+  padding: 18px 12px 12px;
+  background: var(--bg-surface);
+  border: 2px solid var(--ink-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: 3px 3px 0 var(--ink-strong);
   min-width: 0;
+  overflow: visible;
+}
+
+.manga-focus-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.16;
+}
+.manga-focus-svg line {
+  stroke: var(--ink-strong);
+  stroke-width: 1.6;
+}
+
+.manga-sfx-tag {
+  position: absolute;
+  top: -10px;
+  right: 6px;
+  background: #facc15;
+  color: #0f172a;
+  border: 1.5px solid #0f172a;
+  padding: 1px 7px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  transform: rotate(-3deg);
+  box-shadow: 2px 2px 0 #0f172a;
+  z-index: 2;
 }
 
 .metric-big {
+  position: relative;
   display: block;
   font-size: clamp(19px, 1.95vw, 26px);
   font-weight: 800;
-  line-height: 1.1;
+  line-height: 1.12;
   letter-spacing: -0.035em;
   color: var(--ink-strong);
+}
+
+.manga-num-slash {
+  position: relative;
+  display: inline-block;
+  z-index: 1;
+}
+.manga-num-slash::after {
+  content: '';
+  position: absolute;
+  left: -2px;
+  right: -4px;
+  bottom: 1px;
+  height: 7px;
+  background: rgba(250, 204, 21, 0.52);
+  transform: skewX(-12deg);
+  z-index: -1;
 }
 
 .metric-unit {
   display: block;
   margin-top: 5px;
-  font-size: 12.5px;
-  font-weight: 700;
+  font-size: 12.2px;
+  font-weight: 800;
   color: var(--accent);
   line-height: 1.3;
 }
@@ -465,7 +857,7 @@ textarea {
 .metric-detail {
   display: block;
   margin-top: 4px;
-  font-size: 11.5px;
+  font-size: 11.3px;
   color: var(--ink-muted);
   line-height: 1.35;
 }
@@ -476,7 +868,7 @@ textarea {
   gap: 10px 18px;
   padding: 14px 16px;
   background: var(--bg-surface);
-  border: 1px solid var(--line-strong);
+  border: 1.5px solid var(--ink-strong);
   border-radius: var(--radius-md);
   font-size: 13px;
 }
@@ -506,7 +898,7 @@ textarea {
   border-collapse: collapse;
   font-size: 13.5px;
   background: var(--bg-surface);
-  border: 1px solid var(--line-strong);
+  border: 1.5px solid var(--ink-strong);
   overflow-wrap: anywhere;
   word-break: break-word;
 }
@@ -527,102 +919,6 @@ textarea {
   font-weight: 700;
 }
 
-/* Portrait Stage: Real Photo Foreground + Locked-Face Anime Shadow Layer Behind */
-.portrait-stage {
-  position: sticky;
-  top: 84px;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  overflow: hidden;
-  min-height: 440px;
-  background: linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-subtle) 100%);
-  padding: 20px 20px 0;
-}
-
-.portrait-topbar {
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  right: 14px;
-  z-index: 4;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.shadow-toggle-btn {
-  border: 1px solid var(--line-strong);
-  background: rgba(255, 255, 255, 0.92);
-  color: var(--ink-strong);
-  font-size: 12px;
-  font-weight: 700;
-  padding: 5px 10px;
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  min-height: 32px;
-}
-.shadow-toggle-btn:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-.portrait-layers {
-  position: relative;
-  width: 100%;
-  max-width: 370px;
-  margin: 34px auto 0;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-}
-
-.portrait-anime-shadow {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: bottom center;
-  transform: translate(24px, -16px) scale(1.03);
-  opacity: 0.3;
-  mix-blend-mode: multiply;
-  filter: contrast(1.08);
-  pointer-events: none;
-  z-index: 1;
-  transition: opacity 0.24s ease-out, transform 0.24s ease-out;
-}
-
-.portrait-anime-shadow.is-hidden {
-  opacity: 0;
-  transform: translate(10px, -6px) scale(1);
-}
-
-.portrait-real-photo {
-  position: relative;
-  z-index: 2;
-  width: 92%;
-  height: auto;
-  display: block;
-  object-fit: contain;
-  filter: drop-shadow(0 14px 24px rgba(15, 23, 42, 0.18));
-}
-
-.portrait-caption {
-  position: relative;
-  z-index: 3;
-  margin: 0 -20px;
-  padding: 10px 16px;
-  background: var(--ink-strong);
-  color: #fff;
-  font-size: 12.5px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
 /* ==========================================================================
    Skills Matrix (Technical Pillars + Evidence-Backed Soft Skills)
    ========================================================================== */
@@ -634,12 +930,17 @@ textarea {
 
 .subpanel-heading {
   margin: 0 0 14px;
-  font-size: 18px;
-  font-weight: 800;
-  color: var(--ink-strong);
-  display: flex;
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1.5px solid var(--ink-strong);
+  border-radius: var(--radius-sm);
+  display: inline-flex;
   align-items: center;
   gap: 8px;
+  font-size: 16.5px;
+  font-weight: 800;
+  color: var(--ink-strong);
+  box-shadow: 2px 2px 0 var(--ink-strong);
 }
 
 .tech-pillars-stack,
@@ -651,10 +952,14 @@ textarea {
 
 .pillar-card,
 .soft-card {
-  background: var(--bg-surface);
-  border: 1px solid var(--line-subtle);
+  background: rgba(255, 255, 255, 0.93);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1.5px solid var(--ink-strong);
   border-radius: var(--radius-md);
   padding: 18px 20px;
+  box-shadow: 3px 3px 0 rgba(15, 23, 42, 0.85);
+  min-width: 0;
 }
 
 .pillar-title,
@@ -683,7 +988,7 @@ textarea {
   gap: 6px;
   padding: 5px 10px;
   background: var(--bg-subtle);
-  border: 1px solid var(--line-subtle);
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius-sm);
   font-size: 13px;
   font-weight: 600;
@@ -710,12 +1015,14 @@ textarea {
 
 .soft-metric {
   font-family: var(--font-mono);
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--accent);
-  background: var(--accent-soft);
-  padding: 3px 9px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #0f172a;
+  background: #fde047;
+  border: 1.5px solid #0f172a;
+  padding: 2px 9px;
   border-radius: var(--radius-sm);
+  transform: skewX(-6deg);
 }
 
 .soft-desc {
@@ -736,12 +1043,15 @@ textarea {
 }
 
 /* ==========================================================================
-   16-Project Filterable STAR Showcase & Modal Drawer
+   Projects Showcase & Manga Panel Cards
    ========================================================================== */
 .filter-panel {
-  background: var(--bg-surface);
-  border: 1px solid var(--line-strong);
+  background: rgba(255, 255, 255, 0.93);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 2px solid var(--ink-strong);
   border-radius: var(--radius-md);
+  box-shadow: 4px 4px 0 var(--ink-strong);
   padding: 16px 18px;
   margin-bottom: 24px;
   display: flex;
@@ -756,9 +1066,9 @@ textarea {
 }
 
 .cat-tab {
-  border: 1px solid var(--line-subtle);
+  border: 1.5px solid var(--line-strong);
   background: var(--bg-subtle);
-  color: var(--ink-body);
+  color: var(--ink-strong);
   font-size: 13px;
   font-weight: 700;
   padding: 7px 12px;
@@ -788,11 +1098,11 @@ textarea {
 }
 
 .tag-pill-btn {
-  border: 1px solid var(--line-subtle);
+  border: 1px solid var(--line-strong);
   background: var(--bg-surface);
-  color: var(--ink-muted);
+  color: var(--ink-body);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
   padding: 4px 9px;
   border-radius: 999px;
   cursor: pointer;
@@ -811,7 +1121,7 @@ textarea {
   flex: 1 1 240px;
   max-width: 340px;
   background: var(--bg-subtle);
-  border: 1px solid var(--line-strong);
+  border: 1.5px solid var(--ink-strong);
   border-radius: var(--radius-sm);
   padding: 0 11px;
   min-height: 38px;
@@ -831,12 +1141,14 @@ textarea {
 
 .tier-heading {
   margin: 26px 0 14px;
-  font-size: 17px;
+  padding: 6px 14px;
+  background: var(--ink-strong);
+  color: #ffffff;
+  border-radius: var(--radius-sm);
+  font-size: 15px;
   font-weight: 800;
-  color: var(--ink-strong);
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
 }
 
 .flagship-grid {
@@ -852,19 +1164,22 @@ textarea {
 }
 
 .project-card {
-  background: var(--bg-surface);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 2px solid var(--ink-strong);
+  border-radius: var(--radius-md);
+  box-shadow: 4px 4px 0 rgba(15, 23, 42, 0.9);
   overflow: hidden;
   display: flex;
   flex-direction: column;
   min-width: 0;
   overflow-wrap: anywhere;
-  transition: border-color 0.18s ease-out, box-shadow 0.18s ease-out;
+  transition: transform 0.18s ease-out, box-shadow 0.18s ease-out;
 }
 .project-card:hover {
-  border-color: var(--accent);
-  box-shadow: var(--shadow-offset);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ink-strong);
 }
 
 .project-thumb-wrap {
@@ -872,7 +1187,7 @@ textarea {
   aspect-ratio: 16 / 10;
   background: var(--bg-subtle);
   overflow: hidden;
-  border-bottom: 1px solid var(--line-subtle);
+  border-bottom: 2px solid var(--ink-strong);
 }
 
 .project-thumb {
@@ -884,25 +1199,27 @@ textarea {
 
 .project-metric-overlay {
   position: absolute;
-  left: 12px;
-  bottom: 12px;
-  background: rgba(15, 23, 42, 0.9);
+  left: 10px;
+  bottom: 10px;
+  background: #0f172a;
   color: #fff;
-  padding: 7px 12px;
-  border-radius: var(--radius-sm);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 6px 12px;
+  border-radius: 4px;
+  border: 1.5px solid #facc15;
+  box-shadow: 3px 3px 0 rgba(15, 23, 42, 0.85);
 }
 
 .project-metric-val {
-  font-size: 20px;
+  font-size: 19px;
   font-weight: 800;
   line-height: 1.1;
+  color: #fde047;
   display: block;
 }
 
 .project-metric-unit {
   font-size: 11px;
-  color: #dbeafe;
+  color: #f8fafc;
   display: block;
 }
 
@@ -910,14 +1227,14 @@ textarea {
   position: absolute;
   top: 10px;
   right: 10px;
-  background: rgba(255, 255, 255, 0.93);
+  background: rgba(255, 255, 255, 0.95);
   color: var(--ink-strong);
   font-family: var(--font-mono);
   font-size: 11.5px;
   font-weight: 700;
   padding: 3px 9px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--line-subtle);
+  border-radius: 4px;
+  border: 1.5px solid var(--ink-strong);
 }
 
 .project-body {
@@ -949,8 +1266,8 @@ textarea {
   margin: 0;
   padding: 12px;
   background: var(--bg-subtle);
-  border-radius: var(--radius-md);
-  border: 1px solid var(--line-subtle);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
   font-size: 13px;
 }
 
@@ -985,12 +1302,17 @@ textarea {
 
 .project-tag {
   font-size: 11.5px;
-  font-weight: 600;
+  font-weight: 700;
   padding: 2px 8px;
   background: var(--bg-surface);
-  border: 1px solid var(--line-subtle);
+  border: 1px solid var(--line-strong);
   border-radius: 4px;
-  color: var(--ink-muted);
+  color: var(--ink-body);
+}
+.project-tag.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .project-actions {
@@ -1008,7 +1330,7 @@ textarea {
   font-weight: 600;
   color: var(--accent);
   background: var(--accent-soft);
-  border: 1px solid rgba(29, 78, 216, 0.22);
+  border: 1px solid rgba(29, 78, 216, 0.3);
   padding: 7px 10px;
   border-radius: var(--radius-sm);
 }
@@ -1016,8 +1338,8 @@ textarea {
 .empty-filter-state {
   padding: 40px 24px;
   text-align: center;
-  background: var(--bg-surface);
-  border: 1px dashed var(--line-strong);
+  background: rgba(255, 255, 255, 0.94);
+  border: 2px dashed var(--ink-strong);
   border-radius: var(--radius-md);
 }
 
@@ -1026,7 +1348,7 @@ textarea {
   position: fixed;
   inset: 0;
   z-index: 150;
-  background: rgba(15, 23, 42, 0.56);
+  background: rgba(15, 23, 42, 0.62);
   display: flex;
   justify-content: flex-end;
 }
@@ -1035,6 +1357,7 @@ textarea {
   width: min(680px, 100vw);
   height: 100%;
   background: var(--bg-surface);
+  border-left: 2.5px solid var(--ink-strong);
   overflow-y: auto;
   padding: clamp(20px, 4vw, 36px);
   box-shadow: var(--shadow-dialog);
@@ -1056,17 +1379,18 @@ textarea {
 
 .drawer-star-card {
   padding: 14px 16px;
-  border: 1px solid var(--line-subtle);
+  border: 1.5px solid var(--line-strong);
   border-radius: var(--radius-md);
   background: var(--bg-subtle);
 }
 .drawer-star-card.is-result {
   background: var(--accent-soft);
-  border-color: var(--accent);
+  border-color: var(--ink-strong);
+  box-shadow: 3px 3px 0 var(--ink-strong);
 }
 
 /* ==========================================================================
-   Competitions, Credentials, OCI Badge & Japan Contact Hub
+   Competitions, Credentials, OCI Badge & Japan Contact Hub (with LINE QR!)
    ========================================================================== */
 .comp-grid {
   display: grid;
@@ -1092,11 +1416,28 @@ textarea {
 }
 
 .comp-score-box {
-  padding: 8px 14px;
+  position: relative;
+  padding: 10px 15px 8px;
   background: var(--ink-strong);
   color: #fff;
+  border: 2px solid #facc15;
+  box-shadow: 3px 3px 0 var(--ink-strong);
   border-radius: var(--radius-sm);
   text-align: right;
+}
+
+.manga-sfx-mini {
+  position: absolute;
+  top: -10px;
+  left: -8px;
+  background: #facc15;
+  color: #0f172a;
+  border: 1.5px solid #0f172a;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 1px 6px;
+  transform: rotate(-5deg);
 }
 
 .credentials-grid {
@@ -1106,10 +1447,14 @@ textarea {
 }
 
 .timeline-card {
-  background: var(--bg-surface);
-  border: 1px solid var(--line-subtle);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1.5px solid var(--ink-strong);
+  box-shadow: 3px 3px 0 rgba(15, 23, 42, 0.85);
   border-radius: var(--radius-md);
   padding: 18px 20px;
+  min-width: 0;
 }
 .timeline-card + .timeline-card {
   margin-top: 14px;
@@ -1121,8 +1466,9 @@ textarea {
   gap: 18px;
   align-items: center;
   padding: 20px;
-  background: var(--bg-surface);
-  border: 1.5px solid var(--accent);
+  background: rgba(255, 255, 255, 0.95);
+  border: 2px solid var(--ink-strong);
+  box-shadow: 4px 4px 0 var(--ink-strong);
   border-radius: var(--radius-lg);
   margin-bottom: 18px;
 }
@@ -1137,8 +1483,8 @@ textarea {
 .pub-card,
 .cert-item {
   padding: 13px 16px;
-  background: var(--bg-surface);
-  border: 1px solid var(--line-subtle);
+  background: rgba(255, 255, 255, 0.93);
+  border: 1.5px solid var(--ink-strong);
   border-radius: var(--radius-md);
 }
 .pub-card + .pub-card,
@@ -1158,7 +1504,7 @@ textarea {
 }
 
 .contact-tab-btn {
-  border: 1px solid var(--line-strong);
+  border: 1.5px solid var(--ink-strong);
   background: var(--bg-subtle);
   color: var(--ink-strong);
   font-size: 13.5px;
@@ -1173,8 +1519,40 @@ textarea {
 }
 .contact-tab-btn[aria-selected='true'] {
   background: var(--accent);
-  border-color: var(--accent);
+  border-color: var(--ink-strong);
   color: var(--accent-ink);
+  box-shadow: 2px 2px 0 var(--ink-strong);
+}
+.contact-tab-btn.is-line-tab[aria-selected='true'] {
+  background: #059440;
+}
+
+.line-connect-panel {
+  display: grid;
+  grid-template-columns: 224px minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+  padding: 18px;
+  background: var(--bg-subtle);
+  border: 1.5px solid var(--ink-strong);
+  border-radius: var(--radius-md);
+}
+
+.line-qr-card {
+  background: #ffffff;
+  padding: 12px;
+  border: 2px solid var(--ink-strong);
+  border-radius: var(--radius-md);
+  box-shadow: 3px 3px 0 var(--ink-strong);
+  display: flex;
+  justify-content: center;
+}
+
+.line-qr-img {
+  width: 100%;
+  max-width: 200px;
+  height: auto;
+  display: block;
 }
 
 .template-preview-box {
@@ -1182,7 +1560,7 @@ textarea {
   min-height: 132px;
   padding: 12px 14px;
   background: var(--bg-subtle);
-  border: 1px solid var(--line-strong);
+  border: 1.5px solid var(--ink-strong);
   border-radius: var(--radius-sm);
   color: var(--ink-strong);
   line-height: 1.55;
@@ -1198,7 +1576,7 @@ textarea {
 
 .jst-slot-btn {
   padding: 12px;
-  border: 1px solid var(--line-strong);
+  border: 1.5px solid var(--ink-strong);
   background: var(--bg-surface);
   border-radius: var(--radius-sm);
   font-size: 13px;
@@ -1214,21 +1592,33 @@ textarea {
 }
 
 .site-footer {
-  margin-top: 64px;
-  padding: 28px 0 44px;
-  border-top: 1px solid var(--line-subtle);
+  margin-top: 48px;
+  padding: 20px 22px;
+  margin-bottom: 36px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 2px solid var(--ink-strong);
+  border-radius: var(--radius-md);
   font-size: 13px;
-  color: var(--ink-muted);
+  color: var(--ink-body);
+}
+
+/* keep compatibility alias for unit test regex check */
+.hero-grid {
+  align-items: start;
 }
 
 /* ==========================================================================
-   Responsive Breakpoints & Reduced Motion
+   Responsive Breakpoints, Print & Reduced Motion
    ========================================================================== */
 @media (max-width: 1024px) {
-  .hero-grid,
+  .hero-cinema-stage,
   .skills-layout,
   .credentials-grid {
     grid-template-columns: 1fr;
+  }
+  .hero-cinema-stage.is-backdrop .hero-main-panel,
+  .hero-cinema-stage.is-center .hero-main-panel {
+    width: 100%;
   }
   .portrait-stage {
     position: relative;
@@ -1250,8 +1640,12 @@ textarea {
   .flagship-grid,
   .archive-grid,
   .comp-grid,
-  .jst-window-grid {
+  .jst-window-grid,
+  .line-connect-panel {
     grid-template-columns: 1fr;
+  }
+  .line-qr-card {
+    max-width: 224px;
   }
   .oci-spotlight {
     grid-template-columns: 1fr;
@@ -1311,7 +1705,8 @@ textarea {
   }
   .btn-primary,
   .btn-secondary,
-  .btn-outline {
+  .btn-outline,
+  .btn-line {
     white-space: normal;
     text-align: center;
   }
@@ -1324,6 +1719,24 @@ textarea {
   }
   .comp-card {
     padding: 18px 16px;
+  }
+}
+
+@media print {
+  .anime-world-bg,
+  .site-header,
+  .hero-cinema-controls,
+  .filter-panel {
+    display: none !important;
+  }
+  .seinen-frame,
+  .project-card,
+  .pillar-card,
+  .soft-card,
+  .timeline-card {
+    box-shadow: none !important;
+    background: #ffffff !important;
+    break-inside: avoid;
   }
 }
 

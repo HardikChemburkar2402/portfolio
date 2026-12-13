@@ -36,7 +36,7 @@ describe('16-Project Filterable STAR Showcase & Deep-Dive Drawer', () => {
     expect(screen.getByText(/AI-Augmented Full-Stack Architecture/i)).toBeInTheDocument()
 
     // Open STAR deep-dive drawer on first project
-    const detailBtns = screen.getAllByRole('button', { name: /Full STAR Case Study/i })
+    const detailBtns = screen.getAllByRole('button', { name: /Read in detail/i })
     fireEvent.click(detailBtns[0])
 
     const dialog = screen.getByRole('dialog')

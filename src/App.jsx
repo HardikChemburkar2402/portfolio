@@ -1,4 +1,6 @@
 import { useLocale } from './hooks/useLocale.js'
+import { PROFILE } from './data/profileData.js'
+import { assetUrl } from './utils/assetUrl.js'
 import { Header } from './components/Header.jsx'
 import { Hero } from './components/Hero.jsx'
 import { SkillsSection } from './components/SkillsSection.jsx'
@@ -13,20 +15,28 @@ export default function App() {
 
   return (
     <>
+      <div
+        className="anime-world-bg"
+        style={{ backgroundImage: `url(${assetUrl(PROFILE.japanBg)})` }}
+        aria-hidden="true"
+      />
+
       <a href="#main-content" className="skip-link">
         {isJp ? '本文へスキップ' : 'Skip to main content'}
       </a>
 
-      <Header lang={lang} onToggleLang={setLang} />
+      <div className="page-foreground">
+        <Header lang={lang} onToggleLang={setLang} />
 
-      <main id="main-content">
-        <Hero lang={lang} />
-        <SkillsSection lang={lang} />
-        <ProjectsSection lang={lang} />
-        <CompetitionsSection lang={lang} />
-        <CredentialsSection lang={lang} />
-        <ContactSection lang={lang} />
-      </main>
+        <main id="main-content">
+          <Hero lang={lang} />
+          <SkillsSection lang={lang} />
+          <ProjectsSection lang={lang} />
+          <CompetitionsSection lang={lang} />
+          <CredentialsSection lang={lang} />
+          <ContactSection lang={lang} />
+        </main>
+      </div>
     </>
   )
 }

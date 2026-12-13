@@ -5,7 +5,8 @@ import { assetUrl } from '../utils/assetUrl.js'
 
 const REQUIRED_ASSETS = [
   'assets/hardik-photo.png',
-  'assets/hardik-anime.png',
+  'assets/japan-studio-bg.jpg',
+  'assets/line-qr.png',
   'assets/OCI25DSOCP.png',
   'resumes/Hardik_Chemburkar_Master_Resume_EN.pdf',
   ...[

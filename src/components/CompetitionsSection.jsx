@@ -10,16 +10,17 @@ export function CompetitionsSection({ lang = 'en' }) {
         <div className="section-header">
           <div>
             <h2 className="section-title">
-              {isJp
-                ? '大学院コンペティション・ベンチマーク実績（2大会）'
-                : 'Hackathons & Graduate ML / NLP Competitions'}
+              {isJp ? 'コンペティション実績' : 'Competitions'}
             </h2>
             <p className="section-desc">
               {isJp
                 ? 'アリゾナ大学大学院修士課程にて参加した2つの機械学習・自然言語処理コンペティション。未学習テストデータに対する厳格な汎化性能を競いました。'
-                : 'Two competitive empirical benchmarks completed during my M.S. in Data Science at the University of Arizona—tested against blind evaluation splits.'}
+                : 'Two graduate ML and NLP competitions completed during my M.S. at the University of Arizona, evaluated against blind test splits.'}
             </p>
           </div>
+          <span className="manga-vol-stamp tabular-num" aria-hidden="true">
+            VOL.03 // ARENA
+          </span>
         </div>
 
         <div className="comp-grid">
@@ -38,7 +39,10 @@ export function CompetitionsSection({ lang = 'en' }) {
                     </p>
                   </div>
 
-                  <div className="comp-score-box">
+                  <div className="comp-score-box manga-burst-box">
+                    <span className="manga-sfx-mini" aria-hidden="true">
+                      {isJp ? '注目!!' : 'RANKED!!'}
+                    </span>
                     <span className="tabular-num" style={{ fontSize: '26px', fontWeight: 800, display: 'block', lineHeight: 1.05 }}>
                       {comp.metric.value}
                     </span>
@@ -58,13 +62,13 @@ export function CompetitionsSection({ lang = 'en' }) {
 
                 <div className="project-actions">
                   {comp.links.github && (
-                    <a href={comp.links.github} target="_blank" rel="noreferrer" className="btn-secondary">
+                    <a href={comp.links.github} target="_blank" rel="noopener noreferrer" className="btn-secondary">
                       <Icon name="github" size={15} />
                       <span>{isJp ? '競技コードを見る' : 'Competition Code'}</span>
                     </a>
                   )}
                   {comp.links.huggingface && (
-                    <a href={comp.links.huggingface} target="_blank" rel="noreferrer" className="btn-primary">
+                    <a href={comp.links.huggingface} target="_blank" rel="noopener noreferrer" className="btn-primary">
                       <Icon name="huggingface" size={15} />
                       <span>{isJp ? '公開Hugging Faceモデル' : 'Public Hugging Face Model'}</span>
                     </a>

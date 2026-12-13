@@ -5,15 +5,16 @@ import { assetUrl } from '../utils/assetUrl.js'
 import { Icon } from './Icons.jsx'
 import { ProjectDrawer } from './ProjectDrawer.jsx'
 
-function ProjectCard({ project, lang, onSelect, onTagClick }) {
+function ProjectCard({ project, lang, activeTag, onSelect, onTagClick }) {
   const isJp = lang === 'jp'
   const copy = isJp ? project.jp : project.en
-  const walkthroughMailto = `mailto:${PROFILE.email}?subject=${encodeURIComponent(
-    `Walkthrough Request: ${project.en.title}`,
-  )}`
+  const walkthroughSubject = isJp
+    ? `【設計・コード解説面談のご相談】${project.jp.title}`
+    : `Walkthrough Request: ${project.en.title}`
+  const walkthroughMailto = `mailto:${PROFILE.email}?subject=${encodeURIComponent(walkthroughSubject)}`
 
   return (
-    <article className="project-card" data-testid="project-card">
+    <article className="project-card manga-card" data-testid="project-card">
       <div className="project-thumb-wrap">
         <img
           src={assetUrl(project.thumbnail)}
@@ -24,7 +25,7 @@ function ProjectCard({ project, lang, onSelect, onTagClick }) {
           loading="lazy"
         />
         <span className="project-period-chip">{project.period}</span>
-        <div className="project-metric-overlay">
+        <div className="project-metric-overlay manga-metric-burst">
           <span className="project-metric-val tabular-num">{project.metric.value}</span>
           <span className="project-metric-unit">{isJp ? project.metric.unit.jp : project.metric.unit.en}</span>
         </div>
@@ -34,7 +35,7 @@ function ProjectCard({ project, lang, onSelect, onTagClick }) {
         <h3 className="project-title">{copy.title}</h3>
         <p className="project-subtitle">{copy.subtitle}</p>
 
-        <div className="star-list" aria-label="STAR project summary">
+        <div className="star-list" aria-label={isJp ? 'プロジェクトSTAR要約' : 'STAR project summary'}>
           <div className="star-row">
             <span className="star-key">{isJp ? '背景 (S)' : 'Situation'}</span>
             <span className="star-val">{copy.star.situation}</span>
@@ -54,18 +55,22 @@ function ProjectCard({ project, lang, onSelect, onTagClick }) {
         </div>
 
         <div className="project-tags">
-          {project.tags.map((tag) => (
-            <button
-              key={tag}
-              type="button"
-              className="project-tag"
-              style={{ cursor: 'pointer' }}
-              onClick={() => onTagClick(tag)}
-              title={isJp ? `${tag} で絞り込む` : `Filter by ${tag}`}
-            >
-              {tag}
-            </button>
-          ))}
+          {project.tags.map((tag) => {
+            const isActive = activeTag && activeTag.toLowerCase() === tag.toLowerCase()
+            return (
+              <button
+                key={tag}
+                type="button"
+                className={`project-tag ${isActive ? 'is-active' : ''}`}
+                aria-pressed={Boolean(isActive)}
+                style={{ cursor: 'pointer' }}
+                onClick={() => onTagClick(tag)}
+                title={isJp ? `${tag} で絞り込む` : `Filter by ${tag}`}
+              >
+                {tag}
+              </button>
+            )
+          })}
         </div>
 
         {project.links.privateNote && (
@@ -81,25 +86,40 @@ function ProjectCard({ project, lang, onSelect, onTagClick }) {
             className="btn-primary"
             onClick={() => onSelect(project)}
           >
-            <span>{isJp ? 'STAR詳細を開く' : 'Full STAR Case Study'}</span>
+            <span>{isJp ? '詳細を見る' : 'Read in detail'}</span>
           </button>
 
           {project.links.github && (
-            <a href={project.links.github} target="_blank" rel="noreferrer" className="btn-secondary">
+            <a
+              href={project.links.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-secondary"
+            >
               <Icon name="github" size={15} />
               <span>GitHub</span>
             </a>
           )}
 
           {project.links.live && (
-            <a href={project.links.live} target="_blank" rel="noreferrer" className="btn-outline">
+            <a
+              href={project.links.live}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-outline"
+            >
               <Icon name="external" size={15} />
               <span>{isJp ? '公開デモ' : 'Live Demo'}</span>
             </a>
           )}
 
           {project.links.huggingface && (
-            <a href={project.links.huggingface} target="_blank" rel="noreferrer" className="btn-secondary">
+            <a
+              href={project.links.huggingface}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-secondary"
+            >
               <Icon name="huggingface" size={15} />
               <span>Hugging Face</span>
             </a>
@@ -142,6 +162,8 @@ export function ProjectsSection({ lang = 'en' }) {
   const isUnfiltered = category === 'all' && !activeTag && !query.trim()
   const flagships = filtered.filter((p) => p.featured)
   const archive = filtered.filter((p) => !p.featured)
+  const isCustomActiveTag =
+    activeTag && !POPULAR_TAGS.some((t) => t.toLowerCase() === activeTag.toLowerCase())
 
   const resetFilters = () => {
     setCategory('all')
@@ -154,19 +176,15 @@ export function ProjectsSection({ lang = 'en' }) {
       <div className="shell-container">
         <div className="section-header">
           <div>
-            <h2 className="section-title">
-              {isJp
-                ? '全16件 開発プロジェクト実績（STARフレームワーク解説）'
-                : 'Complete 16-Project Engineering Showcase (STAR Methodology)'}
-            </h2>
+            <h2 className="section-title">{isJp ? 'プロジェクト' : 'Projects'}</h2>
             <p className="section-desc">
               {isJp
-                ? 'すべての開発実績を「背景(S)・課題(T)・取り組み(A)・定量的成果(R)」で整理しています。領域タブや技術タグで瞬時に絞り込めます。'
-                : 'Every project I have built—structured by Situation, Task, Action, and Result so you can immediately verify what I built, how it works, and why it mattered.'}
+                ? 'これまでに構築したプロジェクトを「背景(S)・課題(T)・取り組み(A)・成果(R)」で簡潔にまとめています。カテゴリや技術タグで絞り込めます。'
+                : 'What I built, the problem behind each system, the engineering decisions I made, and the measurable results.'}
             </p>
           </div>
-          <span className="badge-pill badge-updating tabular-num">
-            {isJp ? `${filtered.length} / ${PROJECTS.length} 件表示中` : `Showing ${filtered.length} of ${PROJECTS.length}`}
+          <span className="manga-vol-stamp tabular-num" aria-hidden="true">
+            VOL.02 // WORK
           </span>
         </div>
 
@@ -188,21 +206,38 @@ export function ProjectsSection({ lang = 'en' }) {
           <div className="filter-secondary-row">
             <div className="tag-filter-row" role="group" aria-label={isJp ? '技術タグ絞り込み' : 'Filter by technology tag'}>
               {POPULAR_TAGS.map((tag) => {
-                const pressed = activeTag === tag
+                const pressed = activeTag && activeTag.toLowerCase() === tag.toLowerCase()
                 return (
                   <button
                     key={tag}
                     type="button"
                     className="tag-pill-btn"
-                    aria-pressed={pressed}
+                    aria-pressed={Boolean(pressed)}
                     onClick={() => setActiveTag(pressed ? null : tag)}
                   >
                     #{tag}
                   </button>
                 )
               })}
+
+              {isCustomActiveTag && (
+                <button
+                  type="button"
+                  className="tag-pill-btn"
+                  aria-pressed="true"
+                  onClick={() => setActiveTag(null)}
+                >
+                  #{activeTag} ×
+                </button>
+              )}
+
               {!isUnfiltered && (
-                <button type="button" className="btn-outline" style={{ minHeight: '30px', padding: '4px 10px', fontSize: '12px' }} onClick={resetFilters}>
+                <button
+                  type="button"
+                  className="btn-outline"
+                  style={{ minHeight: '30px', padding: '4px 10px', fontSize: '12px' }}
+                  onClick={resetFilters}
+                >
                   {isJp ? '絞り込み解除' : 'Clear filters'}
                 </button>
               )}
@@ -215,7 +250,11 @@ export function ProjectsSection({ lang = 'en' }) {
                 className="search-input"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder={isJp ? 'キーワード・技術名で検索 (例: BioBERT, 水耕栽培)...' : 'Search metrics, tools, or keywords (e.g., BioBERT, TPU)...'}
+                placeholder={
+                  isJp
+                    ? 'キーワード・技術名で検索 (例: BioBERT, 水耕栽培)...'
+                    : 'Search metrics, tools, or keywords (e.g., BioBERT, TPU)...'
+                }
                 aria-label={isJp ? 'プロジェクト検索' : 'Search projects'}
               />
             </div>
@@ -230,13 +269,13 @@ export function ProjectsSection({ lang = 'en' }) {
                 : 'No projects matched that exact combination of category, tag, and keyword.'}
             </p>
             <button type="button" className="btn-primary" onClick={resetFilters}>
-              {isJp ? 'すべてのフィルターをリセット (Reset all filters)' : 'Reset all filters'}
+              {isJp ? 'すべてのフィルターを解除' : 'Reset all filters'}
             </button>
           </div>
         ) : isUnfiltered ? (
           <>
             <h3 className="tier-heading">
-              <span>{isJp ? '主要フラッグシップ実績（厳選6件）' : 'Flagship Engineering Case Studies (Top 6)'}</span>
+              <span>{isJp ? '注目プロジェクト' : 'Featured Work'}</span>
             </h3>
             <div className="flagship-grid">
               {flagships.map((proj) => (
@@ -244,18 +283,17 @@ export function ProjectsSection({ lang = 'en' }) {
                   key={proj.id}
                   project={proj}
                   lang={lang}
+                  activeTag={activeTag}
                   onSelect={setSelectedProject}
-                  onTagClick={(t) => setActiveTag((prev) => (prev === t ? null : t))}
+                  onTagClick={(t) =>
+                    setActiveTag((prev) => (prev && prev.toLowerCase() === t.toLowerCase() ? null : t))
+                  }
                 />
               ))}
             </div>
 
             <h3 className="tier-heading">
-              <span>
-                {isJp
-                  ? 'その他の機械学習・データ基盤・画像認識・3D開発実績（10件）'
-                  : 'Complete Applied ML, Data Engineering, Vision & Analytics Archive (10)'}
-              </span>
+              <span>{isJp ? 'その他のプロジェクト' : 'More Projects'}</span>
             </h3>
             <div className="archive-grid">
               {archive.map((proj) => (
@@ -263,8 +301,11 @@ export function ProjectsSection({ lang = 'en' }) {
                   key={proj.id}
                   project={proj}
                   lang={lang}
+                  activeTag={activeTag}
                   onSelect={setSelectedProject}
-                  onTagClick={(t) => setActiveTag((prev) => (prev === t ? null : t))}
+                  onTagClick={(t) =>
+                    setActiveTag((prev) => (prev && prev.toLowerCase() === t.toLowerCase() ? null : t))
+                  }
                 />
               ))}
             </div>
@@ -276,8 +317,11 @@ export function ProjectsSection({ lang = 'en' }) {
                 key={proj.id}
                 project={proj}
                 lang={lang}
+                activeTag={activeTag}
                 onSelect={setSelectedProject}
-                onTagClick={(t) => setActiveTag((prev) => (prev === t ? null : t))}
+                onTagClick={(t) =>
+                  setActiveTag((prev) => (prev && prev.toLowerCase() === t.toLowerCase() ? null : t))
+                }
               />
             ))}
           </div>
