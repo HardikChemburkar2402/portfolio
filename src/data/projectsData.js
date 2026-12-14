@@ -1,3 +1,5 @@
+import { PROJECT_DEEP_DIVES } from './projectDeepDives.js'
+
 export const PROJECT_CATEGORIES = [
   { id: 'all', en: 'All Projects', jp: '全プロジェクト' },
   { id: 'nlp-rag', en: 'LLM · NLP & RAG', jp: 'LLM・自然言語処理・RAG' },
@@ -23,7 +25,7 @@ export const POPULAR_TAGS = [
   'scikit-learn',
 ]
 
-export const PROJECTS = [
+const RAW_PROJECTS = [
   {
     id: 'dhlit',
     featured: true,
@@ -749,6 +751,21 @@ export const PROJECTS = [
     },
   },
 ]
+
+export const PROJECTS = RAW_PROJECTS.map((proj) => {
+  const dive = PROJECT_DEEP_DIVES[proj.id]
+  return {
+    ...proj,
+    en: {
+      ...proj.en,
+      deepDive: dive ? dive.en : null,
+    },
+    jp: {
+      ...proj.jp,
+      deepDive: dive ? dive.jp : null,
+    },
+  }
+})
 
 export function filterProjects(projects, { category = 'all', tag = null, query = '', lang = 'en' } = {}) {
   const cleanQuery = String(query || '').trim().toLowerCase()

@@ -47,14 +47,14 @@ describe('V2.1 Manga Aesthetic, Cinematic Hero Intro, LINE QR & Security Suite',
 
     // Stage 2: Hardik centered in front of giant poster name overlay
     act(() => {
-      vi.advanceTimersByTime(650)
+      vi.advanceTimersByTime(1250)
     })
     expect(stageEl).toHaveAttribute('data-intro-stage', 'center')
     expect(screen.getByTestId('hero-poster-name')).toHaveTextContent(/HARDIK/i)
 
-    // Stage 3: Hardik glides to right side, left executive info pops in
+    // Stage 3 -> 4: Hardik glides smoothly to right side, left executive info pops in
     act(() => {
-      vi.advanceTimersByTime(1550)
+      vi.advanceTimersByTime(3300)
     })
     expect(stageEl).toHaveAttribute('data-intro-stage', 'docked')
 

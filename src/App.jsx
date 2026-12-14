@@ -1,4 +1,5 @@
 import { useLocale } from './hooks/useLocale.js'
+import { usePondRipple } from './hooks/usePondRipple.js'
 import { PROFILE } from './data/profileData.js'
 import { assetUrl } from './utils/assetUrl.js'
 import { Header } from './components/Header.jsx'
@@ -8,9 +9,11 @@ import { ProjectsSection } from './components/ProjectsSection.jsx'
 import { CompetitionsSection } from './components/CompetitionsSection.jsx'
 import { CredentialsSection } from './components/CredentialsSection.jsx'
 import { ContactSection } from './components/ContactSection.jsx'
+import { AmbientMusicPlayer } from './components/AmbientMusicPlayer.jsx'
 
 export default function App() {
   const { lang, setLang } = useLocale()
+  usePondRipple()
   const isJp = lang === 'jp'
 
   return (
@@ -36,6 +39,8 @@ export default function App() {
           <CredentialsSection lang={lang} />
           <ContactSection lang={lang} />
         </main>
+
+        <AmbientMusicPlayer lang={lang} />
       </div>
     </>
   )

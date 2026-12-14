@@ -1,0 +1,120 @@
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
+import fs from 'node:fs'
+import path from 'node:path'
+import { render, screen, fireEvent, act } from '@testing-library/react'
+import App from '../App.jsx'
+import { PROJECTS } from '../data/projectsData.js'
+import { ProjectsSection } from '../components/ProjectsSection.jsx'
+import { Hero } from '../components/Hero.jsx'
+import { AmbientMusicPlayer } from '../components/AmbientMusicPlayer.jsx'
+
+describe('V2.2 Deep-Dive Case Studies, Cinematic Ease-Out Intro, Pond Ripples & 40% Anime BGM', () => {
+  beforeEach(() => {
+    vi.useFakeTimers()
+    window.history.replaceState({}, '', '/portfolio/')
+    window.localStorage.clear()
+  })
+
+  afterEach(() => {
+    vi.useRealTimers()
+    delete window.YT
+  })
+
+  it('provides distinct, rich deep-dive engineering case studies (not copy-pasted card STAR) for all 16 projects in EN and JP', () => {
+    expect(PROJECTS).toHaveLength(16)
+    for (const p of PROJECTS) {
+      for (const lang of ['en', 'jp']) {
+        const block = p[lang]
+        expect(block.deepDive, `Missing ${lang}.deepDive on ${p.id}`).toBeDefined()
+        expect(block.deepDive.overview.length).toBeGreaterThan(80)
+        expect(block.deepDive.architecture.length).toBeGreaterThan(100)
+        expect(block.deepDive.challenges.length).toBeGreaterThanOrEqual(3)
+        expect(block.deepDive.impactMetrics.length).toBeGreaterThanOrEqual(3)
+        expect(block.deepDive.keyTakeaways.length).toBeGreaterThanOrEqual(2)
+
+        // Ensure deepDive is NOT just copy-pasted card STAR strings
+        expect(block.deepDive.overview).not.toBe(block.star.situation)
+        expect(block.deepDive.architecture).not.toBe(block.star.action)
+      }
+    }
+
+    render(<ProjectsSection lang="en" />)
+    fireEvent.click(screen.getAllByRole('button', { name: /^Read in detail$/i })[0])
+    const dialog = screen.getByRole('dialog')
+    expect(dialog).toHaveTextContent(/System Architecture & Technical Pipeline/i)
+    expect(dialog).toHaveTextContent(/Engineering Challenges & Key Decisions/i)
+    expect(dialog).toHaveTextContent(/Key Takeaways & Production Value/i)
+  })
+
+  it('choreographs an unhurried 4-beat ease-out hero intro (backdrop -> center -> gliding -> docked) using GPU transforms without grid-column snapping', () => {
+    render(<Hero lang="en" />)
+    const stageEl = screen.getByTestId('hero-cinema-stage')
+    expect(stageEl).toHaveAttribute('data-intro-stage', 'backdrop')
+
+    // Beat 2 at 1200ms: Hardik pops up centered over giant poster name
+    act(() => {
+      vi.advanceTimersByTime(1250)
+    })
+    expect(stageEl).toHaveAttribute('data-intro-stage', 'center')
+
+    // Beat 3 at 3100ms: smooth ease-out lateral glide to right side
+    act(() => {
+      vi.advanceTimersByTime(1900)
+    })
+    expect(stageEl).toHaveAttribute('data-intro-stage', 'gliding')
+
+    // Beat 4 at 4450ms: docked with staggered left-side executive details
+    act(() => {
+      vi.advanceTimersByTime(1400)
+    })
+    expect(stageEl).toHaveAttribute('data-intro-stage', 'docked')
+
+    // Verify CSS uses exponential ease-out curve and does NOT snap grid-column: 1 / -1
+    const css = fs.readFileSync(path.resolve(process.cwd(), 'src', 'styles', 'app.css'), 'utf-8')
+    expect(css).toContain('cubic-bezier(0.16, 1, 0.3, 1)')
+    expect(css).not.toMatch(/\.hero-cinema-stage\.is-center\s+\.portrait-stage[\s\S]*?grid-column:\s*1\s*\/\s*-1/)
+  })
+
+  it('creates tactile concentric pond-water ripple waves inside buttons when pressed', () => {
+    render(<App />)
+    act(() => {
+      vi.advanceTimersByTime(5000)
+    })
+
+    const btn = screen.getAllByRole('button', { name: /^Read in detail$/i })[0]
+    fireEvent.pointerDown(btn, { clientX: 40, clientY: 20 })
+    const ripple = btn.querySelector('.pond-ripple')
+    expect(ripple).not.toBeNull()
+  })
+
+  it('embeds YouTube anime instrumental BGM (QWfVH9Doowg) initialized strictly at 40% subtle volume', () => {
+    const setVolumeMock = vi.fn()
+    const playVideoMock = vi.fn()
+    const pauseVideoMock = vi.fn()
+
+    window.YT = {
+      Player: vi.fn().mockImplementation(function (_el, opts) {
+        this.setVolume = setVolumeMock
+        this.playVideo = playVideoMock
+        this.pauseVideo = pauseVideoMock
+        this.getPlayerState = () => 1
+        if (opts && opts.events && opts.events.onReady) {
+          opts.events.onReady({ target: this })
+        }
+      }),
+    }
+
+    render(<AmbientMusicPlayer lang="en" />)
+    const playerRoot = screen.getByTestId('ambient-music-player')
+    expect(playerRoot).toHaveAttribute('data-video-id', 'QWfVH9Doowg')
+    expect(playerRoot).toHaveAttribute('data-volume', '40')
+    expect(setVolumeMock).toHaveBeenCalledWith(40)
+  })
+
+  it('prevents mobile 390px horizontal overflow and keeps Replay Intro clear of hero status badges', () => {
+    const css = fs.readFileSync(path.resolve(process.cwd(), 'src', 'styles', 'app.css'), 'utf-8')
+    expect(css).toMatch(/html\s*\{[\s\S]*?overflow-x:\s*clip;/)
+    expect(css).toMatch(/@media\s*\(max-width:\s*1024px\)[\s\S]*?\.hero-cinema-controls\s*\{[\s\S]*?position:\s*relative;/)
+    expect(css).not.toMatch(/@media\s*\(max-width:\s*540px\)[\s\S]*?\.header-inner\s*\{[^}]*padding:\s*8px\s+0;/)
+  })
+})

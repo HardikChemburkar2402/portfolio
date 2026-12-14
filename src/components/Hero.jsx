@@ -26,6 +26,7 @@ function MangaFocusLines() {
 }
 
 export function Hero({ lang = 'en' }) {
+  // 4 unhurried cinematic beats: 'backdrop' -> 'center' -> 'gliding' -> 'docked'
   const [stage, setStage] = useState(() => (prefersReducedMotion() ? 'docked' : 'backdrop'))
   const [runId, setRunId] = useState(0)
   const isJp = lang === 'jp'
@@ -33,16 +34,23 @@ export function Hero({ lang = 'en' }) {
   const primaryResume = RESUMES[0]
 
   useEffect(() => {
-    if (stage === 'docked') return
-    const t1 = setTimeout(() => {
-      setStage('center')
-    }, 600)
-    const t2 = setTimeout(() => {
+    if (prefersReducedMotion()) {
       setStage('docked')
-    }, 2100)
+      return
+    }
+    const tCenter = setTimeout(() => {
+      setStage('center')
+    }, 1200)
+    const tGliding = setTimeout(() => {
+      setStage('gliding')
+    }, 3100)
+    const tDocked = setTimeout(() => {
+      setStage('docked')
+    }, 4450)
     return () => {
-      clearTimeout(t1)
-      clearTimeout(t2)
+      clearTimeout(tCenter)
+      clearTimeout(tGliding)
+      clearTimeout(tDocked)
     }
   }, [runId])
 
@@ -63,14 +71,21 @@ export function Hero({ lang = 'en' }) {
           data-testid="hero-cinema-stage"
           data-intro-stage={stage}
         >
-          {/* Cinematic Tokyo AI Anime Studio Backdrop inside Hero Stage during opening sequence */}
+          {/* Beat 1 & 2: Full-Stage Tokyo AI Anime Skyline Cinema Canvas */}
           <div
             className="hero-stage-backdrop"
             style={{ backgroundImage: `url(${assetUrl(PROFILE.japanBg)})` }}
             aria-hidden="true"
           />
 
-          {/* Intro Control Pill (Skip while playing / Replay once docked) */}
+          {/* Beat 2: Giant Centered Poster Name BEHIND Hardik's Centered Cutout */}
+          <div className="hero-stage-center-title" data-testid="hero-poster-name" aria-hidden="true">
+            <span className="poster-jp-kicker">{PROFILE.katakana}</span>
+            <span className="poster-first">HARDIK</span>
+            <span className="poster-last">CHEMBURKAR</span>
+          </div>
+
+          {/* Skip / Replay Controls */}
           <div className="hero-cinema-controls">
             {stage !== 'docked' ? (
               <button type="button" className="cinema-ctrl-btn" onClick={handleSkip}>
@@ -83,9 +98,9 @@ export function Hero({ lang = 'en' }) {
             )}
           </div>
 
-          {/* Left Executive Recruiter Panel — pops in cleanly at Stage 3 ("docked") */}
+          {/* Beat 4: Left Executive Recruiter Panel — staggered ease-out reveal after Hardik glides to the right */}
           <div className="seinen-frame hero-main-panel">
-            <div>
+            <div className="hero-stagger hero-stagger-1">
               <div className="availability-row">
                 <span className="badge-pill badge-ready">
                   <span className="live-dot" aria-hidden="true" />
@@ -98,14 +113,13 @@ export function Hero({ lang = 'en' }) {
 
               <h1 className="hero-headline">
                 {PROFILE.name}
-                {isJp && (
-                  <span className="hero-katakana-sub">
-                    {PROFILE.katakana}
-                  </span>
-                )}
+                {isJp && <span className="hero-katakana-sub">{PROFILE.katakana}</span>}
               </h1>
 
               <p className="hero-role-bar">{copy.roleHeadline}</p>
+            </div>
+
+            <div className="hero-stagger hero-stagger-2">
               <p className="hero-thesis">{copy.heroThesis}</p>
               {!isJp && <p className="hero-subthesis">{copy.subThesis}</p>}
 
@@ -126,7 +140,10 @@ export function Hero({ lang = 'en' }) {
               )}
             </div>
 
-            <div className="hero-metrics-grid" aria-label={isJp ? '主要定量実績' : 'Key Quantified Achievements'}>
+            <div
+              className="hero-metrics-grid hero-stagger hero-stagger-3"
+              aria-label={isJp ? '主要定量実績' : 'Key Quantified Achievements'}
+            >
               {HERO_METRICS.map((m) => {
                 const mc = isJp ? m.jp : m.en
                 const sfxLabel = isJp ? m.sfx.jp : m.sfx.en
@@ -146,53 +163,55 @@ export function Hero({ lang = 'en' }) {
               })}
             </div>
 
-            {!isJp && (
-              <div className="readiness-strip" aria-label="Japan Relocation and Hiring Readiness">
-                <div className="readiness-item">
-                  <strong>Relocation:</strong> {JAPAN_READINESS.en.relocation}
+            <div className="hero-stagger hero-stagger-4">
+              {!isJp && (
+                <div className="readiness-strip" style={{ marginBottom: '18px' }} aria-label="Japan Relocation and Hiring Readiness">
+                  <div className="readiness-item">
+                    <strong>Relocation:</strong> {JAPAN_READINESS.en.relocation}
+                  </div>
+                  <div className="readiness-item">
+                    <strong>Earliest Start:</strong> {JAPAN_READINESS.en.startWindow}
+                  </div>
+                  <div className="readiness-item">
+                    <strong>Visa Status:</strong> {JAPAN_READINESS.en.visa}
+                  </div>
+                  <div className="readiness-item">
+                    <strong>Languages:</strong> {JAPAN_READINESS.en.languages}
+                  </div>
                 </div>
-                <div className="readiness-item">
-                  <strong>Earliest Start:</strong> {JAPAN_READINESS.en.startWindow}
-                </div>
-                <div className="readiness-item">
-                  <strong>Visa Status:</strong> {JAPAN_READINESS.en.visa}
-                </div>
-                <div className="readiness-item">
-                  <strong>Languages:</strong> {JAPAN_READINESS.en.languages}
-                </div>
-              </div>
-            )}
+              )}
 
-            <div className="hero-cta-row">
-              <a href="#projects" className="btn-primary">
-                <span>{isJp ? 'プロジェクトを見る' : 'View Projects'}</span>
-              </a>
-              <a
-                href={assetUrl(primaryResume.file)}
-                download={primaryResume.downloadName}
-                className="btn-secondary"
-              >
-                <Icon name="download" size={15} />
-                <span>{isJp ? '英文レジュメ (PDF)' : 'Download Master Resume (PDF)'}</span>
-              </a>
-              <a href="#contact" className="btn-outline">
-                <Icon name="mail" size={15} />
-                <span>{isJp ? '連絡・面談予約 (LINE / Mail)' : 'Reach Out (LINE · Meet · Gmail)'}</span>
-              </a>
-              <a
-                href={PROFILE.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-secondary"
-                aria-label="GitHub Profile"
-              >
-                <Icon name="github" size={15} />
-                <span>GitHub</span>
-              </a>
+              <div className="hero-cta-row">
+                <a href="#projects" className="btn-primary">
+                  <span>{isJp ? 'プロジェクトを見る' : 'View Projects'}</span>
+                </a>
+                <a
+                  href={assetUrl(primaryResume.file)}
+                  download={primaryResume.downloadName}
+                  className="btn-secondary"
+                >
+                  <Icon name="download" size={15} />
+                  <span>{isJp ? '英文レジュメ (PDF)' : 'Download Master Resume (PDF)'}</span>
+                </a>
+                <a href="#contact" className="btn-outline">
+                  <Icon name="mail" size={15} />
+                  <span>{isJp ? '連絡・面談予約 (LINE / Mail)' : 'Reach Out (LINE · Meet · Gmail)'}</span>
+                </a>
+                <a
+                  href={PROFILE.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-secondary"
+                  aria-label="GitHub Profile"
+                >
+                  <Icon name="github" size={15} />
+                  <span>GitHub</span>
+                </a>
+              </div>
             </div>
           </div>
 
-          {/* Giant Poster Name + Real Foreground Cutout — starts centered over Tokyo skyline (Stage 2), then glides smoothly to Right Side (Stage 3) */}
+          {/* Hardik's Real Cutout Stage — stays in column 2 of DOM grid so GPU translate3d glides smoothly from Center Stage (Beat 2) to Right Dock (Beat 3 -> 4) with zero grid-snap! */}
           <aside className="seinen-frame portrait-stage" aria-label={isJp ? 'プロフィール写真' : 'Profile Portrait'}>
             <div
               className="portrait-window-bg"
@@ -205,17 +224,19 @@ export function Hero({ lang = 'en' }) {
               <span className="badge-pill badge-seal">{isJp ? '東京赴任可' : 'JAPAN READY'}</span>
             </div>
 
-            {/* Giant Poster Typography positioned BEHIND Hardik's real cutout photo */}
-            <div className="hero-poster-name" data-testid="hero-poster-name" aria-hidden="true">
-              <span className="poster-jp-kicker">{PROFILE.katakana}</span>
-              <span className="poster-first">HARDIK</span>
-              <span className="poster-last">CHEMBURKAR</span>
+            <div className="portrait-dock-watermark" aria-hidden="true">
+              <span>HARDIK</span>
+              <span>CHEMBURKAR</span>
             </div>
 
             <div className="portrait-layers">
               <img
                 src={assetUrl(PROFILE.photo)}
-                alt={isJp ? 'ハーディク・チェンブルカル — AI / データサイエンティスト' : 'Hardik Chemburkar — AI / ML Engineer and Data Scientist'}
+                alt={
+                  isJp
+                    ? 'ハーディク・チェンブルカル — AI / データサイエンティスト'
+                    : 'Hardik Chemburkar — AI / ML Engineer and Data Scientist'
+                }
                 width="720"
                 height="1067"
                 className="portrait-real-photo"

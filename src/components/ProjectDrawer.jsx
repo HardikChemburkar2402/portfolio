@@ -53,12 +53,10 @@ export function ProjectDrawer({ project, lang = 'en', onClose }) {
   }
 
   const copy = isJp ? project.jp : project.en
-  const starRows = [
-    { key: isJp ? '背景 (Situation)' : 'Situation', text: copy.star.situation, isResult: false },
-    { key: isJp ? '課題・目標 (Task)' : 'Task', text: copy.star.task, isResult: false },
-    { key: isJp ? '取り組み・工夫 (Action)' : 'Action & Architecture', text: copy.star.action, isResult: false },
-    { key: isJp ? '定量的成果・価値 (Result)' : 'Result & Business Impact', text: copy.star.result, isResult: true },
-  ]
+  const dive = copy.deepDive
+  const architectureSteps = dive
+    ? dive.architecture.split('\n').filter((line) => line.trim().length > 0)
+    : []
 
   const walkthroughSubject = isJp
     ? `【設計・コード解説面談のご相談】${project.jp.title}`
@@ -83,10 +81,10 @@ export function ProjectDrawer({ project, lang = 'en', onClose }) {
         <div className="drawer-header">
           <div>
             <span className="badge-pill badge-updating tabular-num">{project.period}</span>
-            <h2 id="drawer-project-title" style={{ margin: '10px 0 4px', fontSize: '23px', color: 'var(--ink-strong)' }}>
+            <h2 id="drawer-project-title" style={{ margin: '10px 0 4px', fontSize: '22px', lineHeight: 1.25, color: 'var(--ink-strong)' }}>
               {copy.title}
             </h2>
-            <p style={{ margin: 0, fontSize: '14px', color: 'var(--ink-muted)', fontWeight: 600 }}>{copy.subtitle}</p>
+            <p style={{ margin: 0, fontSize: '13.5px', color: 'var(--ink-muted)', fontWeight: 700 }}>{copy.subtitle}</p>
           </div>
           <button
             ref={closeBtnRef}
@@ -99,7 +97,7 @@ export function ProjectDrawer({ project, lang = 'en', onClose }) {
           </button>
         </div>
 
-        <div className="project-thumb-wrap" style={{ borderRadius: 'var(--radius-md)', border: '1px solid var(--line-strong)' }}>
+        <div className="project-thumb-wrap" style={{ borderRadius: 'var(--radius-md)', border: '2px solid var(--ink-strong)' }}>
           <img
             src={assetUrl(project.thumbnail)}
             alt={copy.title}
@@ -113,20 +111,69 @@ export function ProjectDrawer({ project, lang = 'en', onClose }) {
           </div>
         </div>
 
-        <div style={{ display: 'grid', gap: '12px' }}>
-          {starRows.map((row) => (
-            <div key={row.key} className={`drawer-star-card ${row.isResult ? 'is-result' : ''}`}>
-              <strong style={{ display: 'block', fontSize: '12.5px', color: 'var(--accent)', marginBottom: '4px' }}>
-                {row.key}
-              </strong>
-              <p style={{ margin: 0, fontSize: '14.5px', color: 'var(--ink-strong)' }}>{row.text}</p>
+        {dive && (
+          <>
+            {/* Quantified Performance Metrics Strip */}
+            <div className="drawer-metrics-strip">
+              {dive.impactMetrics.map((im) => (
+                <div key={im.label} className="drawer-metric-cell screentone-bg">
+                  <span className="drawer-metric-val tabular-num">{im.value}</span>
+                  <span className="drawer-metric-lbl">{im.label}</span>
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
+
+            {/* 1. Deep Context & Ownership Overview */}
+            <section className="drawer-section-block">
+              <h3 className="drawer-sec-heading">
+                {isJp ? 'プロジェクト背景・担当ロール詳細' : 'Project Context & My Role'}
+              </h3>
+              <p className="drawer-prose">{dive.overview}</p>
+            </section>
+
+            {/* 2. System Architecture & Technical Pipeline */}
+            <section className="drawer-section-block">
+              <h3 className="drawer-sec-heading">
+                {isJp ? 'システムアーキテクチャ・技術パイプライン詳細' : 'System Architecture & Technical Pipeline'}
+              </h3>
+              <div className="drawer-arch-steps">
+                {architectureSteps.map((step, idx) => (
+                  <div key={idx} className="drawer-arch-step">
+                    <p style={{ margin: 0, fontSize: '13.8px', color: 'var(--ink-strong)' }}>{step}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* 3. Engineering Challenges & Key Decisions */}
+            <section className="drawer-section-block">
+              <h3 className="drawer-sec-heading">
+                {isJp ? '直面した技術課題と解決アプローチ' : 'Engineering Challenges & Key Decisions'}
+              </h3>
+              <ul className="drawer-bullet-list">
+                {dive.challenges.map((ch) => (
+                  <li key={ch}>{ch}</li>
+                ))}
+              </ul>
+            </section>
+
+            {/* 4. Key Takeaways & Production Value */}
+            <section className="drawer-section-block is-highlight">
+              <h3 className="drawer-sec-heading">
+                {isJp ? 'ビジネス・研究インパクトと学び' : 'Key Takeaways & Production Value'}
+              </h3>
+              <ul className="drawer-bullet-list">
+                {dive.keyTakeaways.map((kt) => (
+                  <li key={kt}>{kt}</li>
+                ))}
+              </ul>
+            </section>
+          </>
+        )}
 
         <div>
           <strong style={{ display: 'block', fontSize: '13px', marginBottom: '8px', color: 'var(--ink-strong)' }}>
-            {isJp ? '使用技術・ツール' : 'Technologies & Methods'}
+            {isJp ? '使用技術・ツール一覧' : 'Full Tech Stack & Methods'}
           </strong>
           <div className="project-tags">
             {project.tags.map((t) => (
