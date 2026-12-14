@@ -1842,13 +1842,9 @@ button:active,
   -webkit-backdrop-filter: blur(8px);
 }
 
-.bgm-hidden-iframe {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  opacity: 0.001;
-  overflow: hidden;
-  pointer-events: none;
+.bgm-floating-bar.is-awaiting {
+  border-color: #fde047;
+  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.28), 3px 3px 0 rgba(15, 23, 42, 0.9);
 }
 
 .bgm-toggle-btn {

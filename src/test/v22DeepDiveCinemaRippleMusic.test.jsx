@@ -17,7 +17,7 @@ describe('V2.2 Deep-Dive Case Studies, Cinematic Ease-Out Intro, Pond Ripples & 
 
   afterEach(() => {
     vi.useRealTimers()
-    delete window.YT
+    vi.restoreAllMocks()
   })
 
   it('provides distinct, rich deep-dive engineering case studies (not copy-pasted card STAR) for all 16 projects in EN and JP', () => {
@@ -87,28 +87,41 @@ describe('V2.2 Deep-Dive Case Studies, Cinematic Ease-Out Intro, Pond Ripples & 
     expect(ripple).not.toBeNull()
   })
 
-  it('embeds YouTube anime instrumental BGM (QWfVH9Doowg) initialized strictly at 40% subtle volume', () => {
-    const setVolumeMock = vi.fn()
-    const playVideoMock = vi.fn()
-    const pauseVideoMock = vi.fn()
+  it('plays local renamed HTML5 audio track (tokyo-ambient-theme.mp3) ON by default at 40% (0.4) subtle volume with cold-tab click unlock', async () => {
+    const audioFile = path.resolve(process.cwd(), 'public', 'assets', 'audio', 'tokyo-ambient-theme.mp3')
+    expect(fs.existsSync(audioFile)).toBe(true)
+    expect(fs.statSync(audioFile).size).toBeGreaterThan(1_000_000)
 
-    window.YT = {
-      Player: vi.fn().mockImplementation(function (_el, opts) {
-        this.setVolume = setVolumeMock
-        this.playVideo = playVideoMock
-        this.pauseVideo = pauseVideoMock
-        this.getPlayerState = () => 1
-        if (opts && opts.events && opts.events.onReady) {
-          opts.events.onReady({ target: this })
-        }
-      }),
-    }
+    const playSpy = vi
+      .spyOn(window.HTMLMediaElement.prototype, 'play')
+      .mockRejectedValueOnce(new DOMException('Autoplay blocked until gesture', 'NotAllowedError'))
+      .mockResolvedValue(undefined)
+    const pauseSpy = vi.spyOn(window.HTMLMediaElement.prototype, 'pause').mockImplementation(() => {})
 
     render(<AmbientMusicPlayer lang="en" />)
     const playerRoot = screen.getByTestId('ambient-music-player')
-    expect(playerRoot).toHaveAttribute('data-video-id', 'QWfVH9Doowg')
+    const audioEl = screen.getByTestId('ambient-audio-element')
+
     expect(playerRoot).toHaveAttribute('data-volume', '40')
-    expect(setVolumeMock).toHaveBeenCalledWith(40)
+    expect(playerRoot).toHaveAttribute('data-default-on', 'true')
+    expect(audioEl.getAttribute('src')).toContain('assets/audio/tokyo-ambient-theme.mp3')
+    expect(audioEl.volume).toBeCloseTo(0.4, 5)
+    expect(playSpy).toHaveBeenCalledTimes(1)
+
+    // Flush initial NotAllowedError rejection, then verify any document click unlocks playback at 0.4 volume
+    await act(async () => {
+      await Promise.resolve()
+    })
+    await act(async () => {
+      fireEvent.pointerDown(document.body)
+      await Promise.resolve()
+    })
+    expect(playSpy).toHaveBeenCalledTimes(2)
+    expect(audioEl.volume).toBeCloseTo(0.4, 5)
+
+    // Toggling button pauses cleanly
+    fireEvent.click(screen.getByRole('button', { name: /Pause background music/i }))
+    expect(pauseSpy).toHaveBeenCalled()
   })
 
   it('prevents mobile 390px horizontal overflow and keeps Replay Intro clear of hero status badges', () => {

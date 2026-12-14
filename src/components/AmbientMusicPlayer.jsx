@@ -1,191 +1,228 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
-import { Icon } from './Icons.jsx'
+import { assetUrl } from '../utils/assetUrl.js'
 
-const YT_VIDEO_ID = 'QWfVH9Doowg'
-const YT_WATCH_URL = 'https://www.youtube.com/watch?v=QWfVH9Doowg'
+const BGM_ASSET_PATH = 'assets/audio/tokyo-ambient-theme.mp3'
 const DEFAULT_VOLUME = 40
+const TRACK_START_SEC = 2.0
+const TRACK_LOOP_END_SEC = 230.8
 
 export function AmbientMusicPlayer({ lang = 'en' }) {
   const isJp = lang === 'jp'
   const [volume, setVolume] = useState(DEFAULT_VOLUME)
   const [isPlaying, setIsPlaying] = useState(false)
+  const [awaitingUnlock, setAwaitingUnlock] = useState(false)
   const [expanded, setExpanded] = useState(false)
+
+  const audioRef = useRef(null)
+  const mountedRef = useRef(true)
   const userPausedRef = useRef(false)
-  const playerRef = useRef(null)
-  const mountNodeRef = useRef(null)
+  const isPlayingRef = useRef(false)
   const volumeRef = useRef(DEFAULT_VOLUME)
+
+  const applyVolume = useCallback((vol) => {
+    const a = audioRef.current
+    if (!a) return
+    const clamped = Math.max(0, Math.min(1, vol / 100))
+    a.volume = clamped
+  }, [])
+
+  const attemptPlay = useCallback(() => {
+    const a = audioRef.current
+    if (!a || userPausedRef.current) return
+    a.muted = false
+    applyVolume(volumeRef.current)
+    if (a.duration > 10 && a.currentTime < 1.8) {
+      try {
+        a.currentTime = TRACK_START_SEC
+      } catch {
+        // ignore pre-seek errors before buffer ready
+      }
+    }
+    try {
+      const playPromise = a.play()
+      if (playPromise && typeof playPromise.then === 'function') {
+        playPromise
+          .then(() => {
+            if (!mountedRef.current) return
+            isPlayingRef.current = true
+            setIsPlaying(true)
+            setAwaitingUnlock(false)
+          })
+          .catch(() => {
+            if (!mountedRef.current || userPausedRef.current) return
+            isPlayingRef.current = false
+            setIsPlaying(false)
+            setAwaitingUnlock(true)
+          })
+      } else {
+        isPlayingRef.current = true
+        setIsPlaying(true)
+        setAwaitingUnlock(false)
+      }
+    } catch {
+      if (!userPausedRef.current) {
+        setAwaitingUnlock(true)
+      }
+    }
+  }, [applyVolume])
 
   useEffect(() => {
     volumeRef.current = volume
-    if (playerRef.current && typeof playerRef.current.setVolume === 'function') {
-      try {
-        playerRef.current.setVolume(volume)
-      } catch {
-        // ignore transient iframe state errors
-      }
-    }
-  }, [volume])
-
-  const initPlayer = useCallback(() => {
-    if (playerRef.current || !mountNodeRef.current) return
-    if (typeof window === 'undefined' || !window.YT || typeof window.YT.Player !== 'function') return
-
-    playerRef.current = new window.YT.Player(mountNodeRef.current, {
-      height: '1',
-      width: '1',
-      videoId: YT_VIDEO_ID,
-      playerVars: {
-        autoplay: 1,
-        controls: 0,
-        disablekb: 1,
-        fs: 0,
-        loop: 1,
-        modestbranding: 1,
-        playlist: YT_VIDEO_ID,
-        playsinline: 1,
-        rel: 0,
-      },
-      events: {
-        onReady: (event) => {
-          try {
-            event.target.setVolume(volumeRef.current)
-            if (!userPausedRef.current) {
-              event.target.playVideo()
-            }
-          } catch {
-            // browser autoplay policy may defer until first user gesture
-          }
-        },
-        onStateChange: (event) => {
-          // 1 === YT.PlayerState.PLAYING, 2 === PAUSED, 0 === ENDED
-          if (event.data === 1) {
-            setIsPlaying(true)
-          } else if (event.data === 2) {
-            setIsPlaying(false)
-          } else if (event.data === 0) {
-            try {
-              event.target.playVideo()
-            } catch {
-              // ignore
-            }
-          }
-        },
-      },
-    })
-  }, [])
+    applyVolume(volume)
+  }, [volume, applyVolume])
 
   useEffect(() => {
-    if (typeof window === 'undefined') return
+    mountedRef.current = true
+    const a = audioRef.current
+    if (!a) return
 
-    if (window.YT && typeof window.YT.Player === 'function') {
-      initPlayer()
-    } else {
-      const prevCallback = window.onYouTubeIframeAPIReady
-      window.onYouTubeIframeAPIReady = () => {
-        if (typeof prevCallback === 'function') prevCallback()
-        initPlayer()
-      }
+    // Default ON at 40% volume immediately on load
+    a.volume = DEFAULT_VOLUME / 100
+    a.muted = false
+    attemptPlay()
 
-      if (!document.querySelector('script[data-yt-bgm-api="true"]')) {
-        const tag = document.createElement('script')
-        tag.src = 'https://www.youtube.com/iframe_api'
-        tag.async = true
-        tag.dataset.ytBgmApi = 'true'
-        document.head.appendChild(tag)
+    // Unlock immediately on first visitor click/tap/keypress if browser cold-tab policy deferred unmuted autoplay
+    const unlockOnGesture = (e) => {
+      if (userPausedRef.current || isPlayingRef.current) return
+      if (e && e.target && typeof e.target.closest === 'function' && e.target.closest('.bgm-toggle-btn')) {
+        return
       }
+      attemptPlay()
     }
 
-    // Unlock subtle 40% playback on first user interaction when browser blocks unmuted autoplay on initial load
-    const unlockOnGesture = () => {
-      if (userPausedRef.current) return
-      const p = playerRef.current
-      if (!p || typeof p.playVideo !== 'function') return
+    document.addEventListener('pointerdown', unlockOnGesture, { capture: true, passive: true })
+    document.addEventListener('click', unlockOnGesture, { capture: true, passive: true })
+    document.addEventListener('touchstart', unlockOnGesture, { capture: true, passive: true })
+    document.addEventListener('keydown', unlockOnGesture, { capture: true })
+
+    return () => {
+      mountedRef.current = false
+      document.removeEventListener('pointerdown', unlockOnGesture, { capture: true })
+      document.removeEventListener('click', unlockOnGesture, { capture: true })
+      document.removeEventListener('touchstart', unlockOnGesture, { capture: true })
+      document.removeEventListener('keydown', unlockOnGesture, { capture: true })
       try {
-        p.setVolume(volumeRef.current)
-        const state = typeof p.getPlayerState === 'function' ? p.getPlayerState() : -1
-        if (state !== 1) {
-          p.playVideo()
-        }
+        a.pause()
+      } catch {
+        // ignore cleanup errors
+      }
+    }
+  }, [attemptPlay])
+
+  const handleLoadedMetadata = () => {
+    const a = audioRef.current
+    if (!a) return
+    applyVolume(volumeRef.current)
+    if (a.duration > 10 && a.currentTime < 1.8) {
+      try {
+        a.currentTime = TRACK_START_SEC
       } catch {
         // ignore
       }
     }
-
-    window.addEventListener('pointerdown', unlockOnGesture, { passive: true })
-    window.addEventListener('keydown', unlockOnGesture)
-
-    return () => {
-      window.removeEventListener('pointerdown', unlockOnGesture)
-      window.removeEventListener('keydown', unlockOnGesture)
-      if (playerRef.current && typeof playerRef.current.destroy === 'function') {
-        try {
-          playerRef.current.destroy()
-        } catch {
-          // ignore
-        }
-      }
-      playerRef.current = null
-    }
-  }, [initPlayer])
-
-  const handleTogglePlay = () => {
-    const p = playerRef.current
-    if (!p) {
-      setIsPlaying((prev) => {
-        userPausedRef.current = prev
-        return !prev
-      })
-      return
-    }
-    try {
-      if (isPlaying) {
-        userPausedRef.current = true
-        if (typeof p.pauseVideo === 'function') p.pauseVideo()
-        setIsPlaying(false)
-      } else {
-        userPausedRef.current = false
-        if (typeof p.setVolume === 'function') p.setVolume(volume)
-        if (typeof p.playVideo === 'function') p.playVideo()
-        setIsPlaying(true)
-      }
-    } catch {
-      setIsPlaying((v) => !v)
+    if (!userPausedRef.current && !isPlayingRef.current) {
+      attemptPlay()
     }
   }
 
+  const handleTimeUpdate = () => {
+    const a = audioRef.current
+    if (!a || userPausedRef.current) return
+    if (a.duration > 235 && a.currentTime >= TRACK_LOOP_END_SEC) {
+      try {
+        a.currentTime = TRACK_START_SEC
+        const p = a.play()
+        if (p && typeof p.catch === 'function') p.catch(() => {})
+      } catch {
+        // ignore
+      }
+    }
+  }
+
+  const handleTogglePlay = () => {
+    const a = audioRef.current
+    if (!a) return
+
+    if (isPlayingRef.current) {
+      userPausedRef.current = true
+      isPlayingRef.current = false
+      setAwaitingUnlock(false)
+      setIsPlaying(false)
+      try {
+        a.pause()
+      } catch {
+        // ignore
+      }
+    } else {
+      userPausedRef.current = false
+      attemptPlay()
+    }
+  }
+
+  const statusText = isJp
+    ? isPlaying
+      ? `アニメBGM 再生中 (${volume}%)`
+      : awaitingUnlock
+        ? `タップでBGM再生 (${volume}%)`
+        : `アニメBGM 停止中 (${volume}%)`
+    : isPlaying
+      ? `Anime BGM · ${volume}%`
+      : awaitingUnlock
+        ? `Tap for BGM · ${volume}%`
+        : `Play BGM · ${volume}%`
+
   return (
     <aside
-      className="bgm-floating-bar"
+      className={`bgm-floating-bar ${awaitingUnlock ? 'is-awaiting' : ''}`}
       data-testid="ambient-music-player"
-      data-video-id={YT_VIDEO_ID}
+      data-default-on="true"
       data-volume={String(volume)}
       aria-label={isJp ? 'バックグラウンドBGMプレーヤー' : 'Background anime instrumental music player'}
     >
-      <div className="bgm-hidden-iframe" aria-hidden="true">
-        <div ref={mountNodeRef} />
-      </div>
+      <audio
+        ref={audioRef}
+        data-testid="ambient-audio-element"
+        src={assetUrl(BGM_ASSET_PATH)}
+        autoPlay
+        loop
+        preload="auto"
+        playsInline
+        onLoadedMetadata={handleLoadedMetadata}
+        onTimeUpdate={handleTimeUpdate}
+        onPlay={() => {
+          isPlayingRef.current = true
+          setIsPlaying(true)
+          setAwaitingUnlock(false)
+        }}
+        onPause={() => {
+          if (userPausedRef.current) {
+            isPlayingRef.current = false
+            setIsPlaying(false)
+          }
+        }}
+      />
 
       <button
         type="button"
         className={`bgm-toggle-btn ${isPlaying ? 'is-playing' : ''}`}
         onClick={handleTogglePlay}
         aria-pressed={isPlaying}
-        aria-label={isPlaying ? (isJp ? 'BGMを一時停止' : 'Pause background music') : (isJp ? 'BGMを再生' : 'Play background music')}
+        aria-label={
+          isPlaying
+            ? isJp
+              ? 'BGMを一時停止'
+              : 'Pause background music'
+            : isJp
+              ? 'BGMを再生'
+              : 'Play background music'
+        }
       >
         <span className="bgm-eq" aria-hidden="true">
           <span className="bgm-bar b1" />
           <span className="bgm-bar b2" />
           <span className="bgm-bar b3" />
         </span>
-        <span className="bgm-label">
-          {isJp
-            ? isPlaying
-              ? `アニメBGM 再生中 (${volume}%)`
-              : `アニメBGM (${volume}%)`
-            : isPlaying
-              ? `Anime BGM · ${volume}%`
-              : `Play BGM · ${volume}%`}
-        </span>
+        <span className="bgm-label">{statusText}</span>
       </button>
 
       <button
@@ -213,15 +250,6 @@ export function AmbientMusicPlayer({ lang = 'en' }) {
               aria-label={isJp ? 'BGM音量スライダー' : 'BGM Volume Slider'}
             />
           </label>
-          <a
-            href={YT_WATCH_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bgm-source-link"
-          >
-            <Icon name="external" size={12} />
-            <span>{isJp ? 'YouTube音源' : 'Track Source'}</span>
-          </a>
         </div>
       )}
     </aside>
