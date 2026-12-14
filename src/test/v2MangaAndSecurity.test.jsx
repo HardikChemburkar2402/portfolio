@@ -34,7 +34,7 @@ describe('V2.1 Manga Aesthetic, Cinematic Hero Intro, LINE QR & Security Suite',
     expect(screen.getAllByRole('button', { name: '詳細を見る' })).toHaveLength(16)
   })
 
-  it('removes portrait anime shadow and choreographs 3-stage cinematic hero intro (backdrop -> center name behind photo -> docked right)', () => {
+  it('removes portrait anime shadow and choreographs scroll/touch-driven hero intro (backdrop -> center poster waiting for scroll/touch -> docked right)', () => {
     render(<Hero lang="en" />)
 
     // Old anime shadow toggle & image must be completely gone
@@ -45,26 +45,41 @@ describe('V2.1 Manga Aesthetic, Cinematic Hero Intro, LINE QR & Security Suite',
     const stageEl = screen.getByTestId('hero-cinema-stage')
     expect(stageEl).toHaveAttribute('data-intro-stage', 'backdrop')
 
-    // Stage 2: Hardik centered in front of giant poster name overlay
+    // Stage 2: Hardik rises centered in front of giant poster name overlay and WAITS for scroll/touch
     act(() => {
-      vi.advanceTimersByTime(1250)
+      vi.advanceTimersByTime(600)
     })
     expect(stageEl).toHaveAttribute('data-intro-stage', 'center')
     expect(screen.getByTestId('hero-poster-name')).toHaveTextContent(/HARDIK/i)
 
-    // Stage 3 -> 4: Hardik glides smoothly to right side, left executive info pops in
+    // Even after 8 seconds with no scroll/touch, it remains on the centered poster waiting for the viewer
     act(() => {
-      vi.advanceTimersByTime(3300)
+      vi.advanceTimersByTime(8000)
+    })
+    expect(stageEl).toHaveAttribute('data-intro-stage', 'center')
+
+    // Desktop scroll (wheel down) triggers smooth glide -> docked
+    fireEvent.wheel(window, { deltaY: 90 })
+    expect(stageEl).toHaveAttribute('data-intro-stage', 'gliding')
+    act(() => {
+      vi.advanceTimersByTime(1450)
     })
     expect(stageEl).toHaveAttribute('data-intro-stage', 'docked')
 
-    // Replay Intro restarts the choreography cleanly, and Skip Intro jumps immediately to docked
+    // Replay Intro restarts, and Smartphone touch triggers smooth glide -> docked
     const replayBtn = screen.getByRole('button', { name: /Replay Intro/i })
     fireEvent.click(replayBtn)
     expect(stageEl).toHaveAttribute('data-intro-stage', 'backdrop')
+    act(() => {
+      vi.advanceTimersByTime(600)
+    })
+    expect(stageEl).toHaveAttribute('data-intro-stage', 'center')
 
-    const skipBtn = screen.getByRole('button', { name: /Skip Intro/i })
-    fireEvent.click(skipBtn)
+    fireEvent.touchStart(stageEl, { touches: [{ clientX: 160, clientY: 260 }] })
+    expect(stageEl).toHaveAttribute('data-intro-stage', 'gliding')
+    act(() => {
+      vi.advanceTimersByTime(1450)
+    })
     expect(stageEl).toHaveAttribute('data-intro-stage', 'docked')
   })
 

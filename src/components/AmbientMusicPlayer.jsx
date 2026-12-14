@@ -2,7 +2,7 @@ import { useState, useEffect, useRef, useCallback } from 'react'
 import { assetUrl } from '../utils/assetUrl.js'
 
 const BGM_ASSET_PATH = 'assets/audio/tokyo-ambient-theme.mp3'
-const DEFAULT_VOLUME = 40
+const DEFAULT_VOLUME = 20
 const TRACK_START_SEC = 2.0
 const TRACK_LOOP_END_SEC = 230.8
 
@@ -93,6 +93,7 @@ export function AmbientMusicPlayer({ lang = 'en' }) {
     document.addEventListener('pointerdown', unlockOnGesture, { capture: true, passive: true })
     document.addEventListener('click', unlockOnGesture, { capture: true, passive: true })
     document.addEventListener('touchstart', unlockOnGesture, { capture: true, passive: true })
+    document.addEventListener('touchend', unlockOnGesture, { capture: true, passive: true })
     document.addEventListener('keydown', unlockOnGesture, { capture: true })
 
     return () => {
@@ -100,6 +101,7 @@ export function AmbientMusicPlayer({ lang = 'en' }) {
       document.removeEventListener('pointerdown', unlockOnGesture, { capture: true })
       document.removeEventListener('click', unlockOnGesture, { capture: true })
       document.removeEventListener('touchstart', unlockOnGesture, { capture: true })
+      document.removeEventListener('touchend', unlockOnGesture, { capture: true })
       document.removeEventListener('keydown', unlockOnGesture, { capture: true })
       try {
         a.pause()

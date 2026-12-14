@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
 import { PROFILE, HERO_METRICS, JAPAN_READINESS, RESUMES } from '../data/profileData.js'
 import { assetUrl } from '../utils/assetUrl.js'
 import { Icon } from './Icons.jsx'
@@ -26,42 +26,117 @@ function MangaFocusLines() {
 }
 
 export function Hero({ lang = 'en' }) {
-  // 4 unhurried cinematic beats: 'backdrop' -> 'center' -> 'gliding' -> 'docked'
+  // Scroll- & Touch-driven choreography:
+  // 1. 'backdrop' (0ms) -> 'center' (480ms): opens centered poster with Hardik over HARDIK CHEMBURKAR and WAITS
+  // 2. First desktop scroll (wheel / scroll / ArrowDown / Space) OR smartphone touch (touchstart / touchmove / tap cue)
+  //    triggers 'gliding' (1.38s ease-out lateral glide) -> 'docked' (staggered left executive details reveal)
   const [stage, setStage] = useState(() => (prefersReducedMotion() ? 'docked' : 'backdrop'))
   const [runId, setRunId] = useState(0)
+  const dockTimerRef = useRef(null)
   const isJp = lang === 'jp'
   const copy = isJp ? PROFILE.jp : PROFILE.en
   const primaryResume = RESUMES[0]
 
+  const clearDockTimer = useCallback(() => {
+    if (dockTimerRef.current) {
+      clearTimeout(dockTimerRef.current)
+      dockTimerRef.current = null
+    }
+  }, [])
+
+  const triggerGlideToDocked = useCallback(() => {
+    setStage((prev) => {
+      if (prev === 'gliding' || prev === 'docked') return prev
+      clearDockTimer()
+      dockTimerRef.current = setTimeout(() => {
+        setStage('docked')
+        dockTimerRef.current = null
+      }, 1250)
+      return 'gliding'
+    })
+  }, [clearDockTimer])
+
+  // Initial entrance: backdrop -> centered poster, then hold for user's first scroll or touch
   useEffect(() => {
     if (prefersReducedMotion()) {
       setStage('docked')
-      return
+      return undefined
     }
     const tCenter = setTimeout(() => {
-      setStage('center')
-    }, 1200)
-    const tGliding = setTimeout(() => {
-      setStage('gliding')
-    }, 3100)
-    const tDocked = setTimeout(() => {
-      setStage('docked')
-    }, 4450)
+      setStage((prev) => (prev === 'backdrop' ? 'center' : prev))
+    }, 480)
     return () => {
       clearTimeout(tCenter)
-      clearTimeout(tGliding)
-      clearTimeout(tDocked)
     }
   }, [runId])
 
+  // Cleanup dock timer on unmount
+  useEffect(() => () => clearDockTimer(), [clearDockTimer])
+
+  // Attach scroll (desktop) & touch (smartphone) triggers while waiting in 'backdrop' or 'center'
+  useEffect(() => {
+    if (stage !== 'backdrop' && stage !== 'center') return undefined
+
+    const isIgnoredControl = (target) => {
+      if (!target || typeof target.closest !== 'function') return false
+      return Boolean(target.closest('.cinema-ctrl-btn, .site-header, .bgm-floating-bar'))
+    }
+
+    const onWheel = (e) => {
+      if (Math.abs(e.deltaY || 0) < 2 && Math.abs(e.deltaX || 0) < 2) return
+      if (typeof window !== 'undefined' && window.scrollY < 24 && (e.deltaY || 0) > 0 && e.cancelable) {
+        e.preventDefault()
+      }
+      triggerGlideToDocked()
+    }
+
+    const onScroll = () => {
+      if (typeof window !== 'undefined' && window.scrollY > 12) {
+        triggerGlideToDocked()
+      }
+    }
+
+    const onTouch = (e) => {
+      if (isIgnoredControl(e.target)) return
+      triggerGlideToDocked()
+    }
+
+    const onKeyDown = (e) => {
+      const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : ''
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || tag === 'button' || tag === 'a') return
+      if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') {
+        triggerGlideToDocked()
+      }
+    }
+
+    window.addEventListener('wheel', onWheel, { passive: false })
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('touchstart', onTouch, { passive: true })
+    window.addEventListener('touchmove', onTouch, { passive: true })
+    window.addEventListener('keydown', onKeyDown)
+
+    return () => {
+      window.removeEventListener('wheel', onWheel)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('touchstart', onTouch)
+      window.removeEventListener('touchmove', onTouch)
+      window.removeEventListener('keydown', onKeyDown)
+    }
+  }, [stage, triggerGlideToDocked])
+
   const handleReplay = useCallback(() => {
+    clearDockTimer()
+    if (typeof window !== 'undefined' && window.scrollY > 24 && typeof window.scrollTo === 'function') {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    }
     setStage('backdrop')
     setRunId((n) => n + 1)
-  }, [])
+  }, [clearDockTimer])
 
   const handleSkip = useCallback(() => {
+    clearDockTimer()
     setStage('docked')
-  }, [])
+  }, [clearDockTimer])
 
   return (
     <section id="overview" className="hero-section">
@@ -84,6 +159,23 @@ export function Hero({ lang = 'en' }) {
             <span className="poster-first">HARDIK</span>
             <span className="poster-last">CHEMBURKAR</span>
           </div>
+
+          {/* Interactive Scroll (Desktop) / Touch (Smartphone) Cue while centered poster awaits input */}
+          {(stage === 'backdrop' || stage === 'center') && (
+            <button
+              type="button"
+              className="hero-scroll-cue"
+              data-testid="hero-scroll-touch-cue"
+              onClick={triggerGlideToDocked}
+            >
+              <span className="cue-desktop-label">
+                {isJp ? '↓ スクロールして詳細を見る' : '↓ Scroll to explore'}
+              </span>
+              <span className="cue-touch-label">
+                {isJp ? '↑ タップ・スワイプして詳細を見る' : 'Tap or swipe to explore'}
+              </span>
+            </button>
+          )}
 
           {/* Skip / Replay Controls */}
           <div className="hero-cinema-controls">
@@ -211,8 +303,16 @@ export function Hero({ lang = 'en' }) {
             </div>
           </div>
 
-          {/* Hardik's Real Cutout Stage — stays in column 2 of DOM grid so GPU translate3d glides smoothly from Center Stage (Beat 2) to Right Dock (Beat 3 -> 4) with zero grid-snap! */}
-          <aside className="seinen-frame portrait-stage" aria-label={isJp ? 'プロフィール写真' : 'Profile Portrait'}>
+          {/* Hardik's Real Cutout Stage */}
+          <aside
+            className="seinen-frame portrait-stage"
+            aria-label={isJp ? 'プロフィール写真' : 'Profile Portrait'}
+            onClick={() => {
+              if (stage === 'backdrop' || stage === 'center') {
+                triggerGlideToDocked()
+              }
+            }}
+          >
             <div
               className="portrait-window-bg"
               style={{ backgroundImage: `url(${assetUrl(PROFILE.japanBg)})` }}

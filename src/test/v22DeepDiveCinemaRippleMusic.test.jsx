@@ -46,24 +46,29 @@ describe('V2.2 Deep-Dive Case Studies, Cinematic Ease-Out Intro, Pond Ripples & 
     expect(dialog).toHaveTextContent(/Key Takeaways & Production Value/i)
   })
 
-  it('choreographs an unhurried 4-beat ease-out hero intro (backdrop -> center -> gliding -> docked) using GPU transforms without grid-column snapping', () => {
+  it('choreographs a scroll-and-touch driven ease-out hero intro (backdrop -> center waits -> wheel/touch -> gliding -> docked) using GPU transforms', () => {
     render(<Hero lang="en" />)
     const stageEl = screen.getByTestId('hero-cinema-stage')
     expect(stageEl).toHaveAttribute('data-intro-stage', 'backdrop')
 
-    // Beat 2 at 1200ms: Hardik pops up centered over giant poster name
+    // Beat 2 at 550ms: Hardik pops up centered over giant poster name and waits for scroll or touch
     act(() => {
-      vi.advanceTimersByTime(1250)
+      vi.advanceTimersByTime(600)
+    })
+    expect(stageEl).toHaveAttribute('data-intro-stage', 'center')
+    expect(screen.getByTestId('hero-scroll-touch-cue')).toBeInTheDocument()
+
+    // Does not auto-advance without user scroll/touch
+    act(() => {
+      vi.advanceTimersByTime(5000)
     })
     expect(stageEl).toHaveAttribute('data-intro-stage', 'center')
 
-    // Beat 3 at 3100ms: smooth ease-out lateral glide to right side
-    act(() => {
-      vi.advanceTimersByTime(1900)
-    })
+    // Beat 3 on scroll: smooth ease-out lateral glide to right side
+    fireEvent.wheel(window, { deltaY: 80 })
     expect(stageEl).toHaveAttribute('data-intro-stage', 'gliding')
 
-    // Beat 4 at 4450ms: docked with staggered left-side executive details
+    // Beat 4 after glide completes: docked with staggered left-side executive details
     act(() => {
       vi.advanceTimersByTime(1400)
     })
@@ -87,7 +92,7 @@ describe('V2.2 Deep-Dive Case Studies, Cinematic Ease-Out Intro, Pond Ripples & 
     expect(ripple).not.toBeNull()
   })
 
-  it('plays local renamed HTML5 audio track (tokyo-ambient-theme.mp3) ON by default at 40% (0.4) subtle volume with cold-tab click unlock', async () => {
+  it('plays local renamed HTML5 audio track (tokyo-ambient-theme.mp3) ON by default at 20% (0.2) subtle volume with cold-tab click unlock', async () => {
     const audioFile = path.resolve(process.cwd(), 'public', 'assets', 'audio', 'tokyo-ambient-theme.mp3')
     expect(fs.existsSync(audioFile)).toBe(true)
     expect(fs.statSync(audioFile).size).toBeGreaterThan(1_000_000)
@@ -102,13 +107,13 @@ describe('V2.2 Deep-Dive Case Studies, Cinematic Ease-Out Intro, Pond Ripples & 
     const playerRoot = screen.getByTestId('ambient-music-player')
     const audioEl = screen.getByTestId('ambient-audio-element')
 
-    expect(playerRoot).toHaveAttribute('data-volume', '40')
+    expect(playerRoot).toHaveAttribute('data-volume', '20')
     expect(playerRoot).toHaveAttribute('data-default-on', 'true')
     expect(audioEl.getAttribute('src')).toContain('assets/audio/tokyo-ambient-theme.mp3')
-    expect(audioEl.volume).toBeCloseTo(0.4, 5)
+    expect(audioEl.volume).toBeCloseTo(0.2, 5)
     expect(playSpy).toHaveBeenCalledTimes(1)
 
-    // Flush initial NotAllowedError rejection, then verify any document click unlocks playback at 0.4 volume
+    // Flush initial NotAllowedError rejection, then verify any document click/touch unlocks playback at 0.2 volume
     await act(async () => {
       await Promise.resolve()
     })
@@ -117,11 +122,20 @@ describe('V2.2 Deep-Dive Case Studies, Cinematic Ease-Out Intro, Pond Ripples & 
       await Promise.resolve()
     })
     expect(playSpy).toHaveBeenCalledTimes(2)
-    expect(audioEl.volume).toBeCloseTo(0.4, 5)
+    expect(audioEl.volume).toBeCloseTo(0.2, 5)
 
     // Toggling button pauses cleanly
     fireEvent.click(screen.getByRole('button', { name: /Pause background music/i }))
     expect(pauseSpy).toHaveBeenCalled()
+  })
+
+  it('enforces smartphone scalability: viewport-fit=cover, scrollable mobile nav pills, 16px iOS zoom-safe inputs, and sticky drawer header', () => {
+    const html = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf-8')
+    const css = fs.readFileSync(path.resolve(process.cwd(), 'src', 'styles', 'app.css'), 'utf-8')
+    expect(html).toContain('viewport-fit=cover')
+    expect(css).not.toMatch(/\.header-nav\s*\{\s*display:\s*none;\s*\}/)
+    expect(css).toMatch(/\.search-input,\s*\.template-preview-box\s*\{[\s\S]*?font-size:\s*16px;/)
+    expect(css).toMatch(/env\(safe-area-inset-bottom/)
   })
 
   it('prevents mobile 390px horizontal overflow and keeps Replay Intro clear of hero status badges', () => {

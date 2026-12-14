@@ -50,7 +50,7 @@ export function CredentialsSection({ lang = 'en' }) {
                         {copy.org} <span style={{ color: 'var(--ink-muted)', fontWeight: 500 }}>· {copy.location}</span>
                       </p>
                     </div>
-                    <div style={{ textAlign: 'right' }}>
+                    <div className="timeline-meta">
                       <span className="tabular-num" style={{ fontSize: '12.5px', fontWeight: 700, color: 'var(--ink-strong)', display: 'block' }}>
                         {exp.period}
                       </span>
@@ -116,7 +116,7 @@ export function CredentialsSection({ lang = 'en' }) {
                         {copy.school}
                       </p>
                     </div>
-                    <div style={{ textAlign: 'right' }}>
+                    <div className="timeline-meta">
                       <span className="tabular-num" style={{ fontSize: '12.5px', fontWeight: 700, display: 'block' }}>
                         {edu.period}
                       </span>
@@ -197,7 +197,7 @@ export function CredentialsSection({ lang = 'en' }) {
               <span>{isJp ? 'その他の専門認定・語学修了証' : 'Additional Certifications & Japanese Study'}</span>
             </h3>
             {CERTIFICATIONS.map((cert) => (
-              <div key={cert.en} className="cert-item" style={{ display: 'flex', justifyContent: 'space-between', gap: '12px', alignItems: 'center' }}>
+              <div key={cert.en} className="cert-item">
                 <div>
                   <strong style={{ display: 'block', fontSize: '13.8px', color: 'var(--ink-strong)' }}>
                     {isJp ? cert.jp : cert.en}

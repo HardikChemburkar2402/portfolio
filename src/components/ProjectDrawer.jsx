@@ -79,12 +79,12 @@ export function ProjectDrawer({ project, lang = 'en', onClose }) {
         onKeyDown={handlePanelKeyDown}
       >
         <div className="drawer-header">
-          <div>
+          <div style={{ minWidth: 0 }}>
             <span className="badge-pill badge-updating tabular-num">{project.period}</span>
-            <h2 id="drawer-project-title" style={{ margin: '10px 0 4px', fontSize: '22px', lineHeight: 1.25, color: 'var(--ink-strong)' }}>
+            <h2 id="drawer-project-title" className="drawer-title">
               {copy.title}
             </h2>
-            <p style={{ margin: 0, fontSize: '13.5px', color: 'var(--ink-muted)', fontWeight: 700 }}>{copy.subtitle}</p>
+            <p className="drawer-subtitle">{copy.subtitle}</p>
           </div>
           <button
             ref={closeBtnRef}
