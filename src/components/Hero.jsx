@@ -35,7 +35,7 @@ export function Hero({ lang = 'en' }) {
   const dockTimerRef = useRef(null)
   const isJp = lang === 'jp'
   const copy = isJp ? PROFILE.jp : PROFILE.en
-  const primaryResume = RESUMES[0]
+  const primaryResume = isJp ? RESUMES[1] : RESUMES[0]
 
   const clearDockTimer = useCallback(() => {
     if (dockTimerRef.current) {
@@ -283,7 +283,7 @@ export function Hero({ lang = 'en' }) {
                   className="btn-secondary"
                 >
                   <Icon name="download" size={15} />
-                  <span>{isJp ? '英文レジュメ (PDF)' : 'Download Master Resume (PDF)'}</span>
+                  <span>{isJp ? '職務経歴書 (PDF)' : 'Download Resume (PDF)'}</span>
                 </a>
                 <a href="#contact" className="btn-outline">
                   <Icon name="mail" size={15} />

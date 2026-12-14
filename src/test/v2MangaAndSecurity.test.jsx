@@ -127,7 +127,7 @@ describe('V2.1 Manga Aesthetic, Cinematic Hero Intro, LINE QR & Security Suite',
       const anchors = Array.from(document.querySelectorAll('a[href]'))
       for (const a of anchors) {
         const href = a.getAttribute('href') || ''
-        expect(href).toMatch(/^(https:\/\/|mailto:|#|\/(?:portfolio\/)?(?:assets|resumes)\/)/)
+        expect(href).toMatch(/^(https:\/\/|mailto:|#|(?:\/|\.\/)(?:portfolio\/)?(?:assets|resumes)\/)/)
         if (a.getAttribute('target') === '_blank') {
           const rel = a.getAttribute('rel') || ''
           expect(rel).toContain('noopener')

@@ -17,7 +17,7 @@ describe('Header, EN/JP mode switch & Multi-Resume Download Menu', () => {
     expect(onToggleLang).toHaveBeenCalledWith('jp')
   })
 
-  it('displays Katakana subtitle in JP mode and lists all 3 resume options with safe updating fallbacks', () => {
+  it('displays Katakana subtitle in JP mode and lists all 3 finalized downloadable PDFs (EN Resume, Shokumu Keirekisho, Rirekisho)', () => {
     render(<Header lang="jp" onToggleLang={() => {}} />)
 
     expect(screen.getByText(/ハーディク・チェンブルカル/)).toBeInTheDocument()
@@ -28,12 +28,17 @@ describe('Header, EN/JP mode switch & Multi-Resume Download Menu', () => {
     const items = screen.getAllByRole('menuitem')
     expect(items).toHaveLength(3)
 
-    // First item is ready downloadable PDF
-    expect(items[0]).toHaveAttribute('href', expect.stringContaining('Hardik_Chemburkar_Master_Resume_EN.pdf'))
+    expect(items[0]).toHaveAttribute('href', expect.stringContaining('Hardik_Chemburkar_Resume.pdf'))
+    expect(items[0]).toHaveAttribute('download', 'Hardik_Chemburkar_Resume.pdf')
 
-    // Both Shokumu Keirekisho items use non-404 mailto request fallback while status === 'updating'
-    expect(items[1]).toHaveAttribute('href', expect.stringContaining('mailto:hardikchemburkar@gmail.com'))
-    expect(items[2]).toHaveAttribute('href', expect.stringContaining('mailto:hardikchemburkar@gmail.com'))
+    expect(items[1]).toHaveAttribute(
+      'href',
+      expect.stringContaining('Hardik_Chemburkar_Resume_Shokumu_Keirekisho.pdf'),
+    )
+    expect(items[1]).toHaveAttribute('download', 'Hardik_Chemburkar_Shokumu_Keirekisho.pdf')
+
+    expect(items[2]).toHaveAttribute('href', expect.stringContaining('Hardik_Chemburkar_Resume_Rirekisho.pdf'))
+    expect(items[2]).toHaveAttribute('download', 'Hardik_Chemburkar_Rirekisho.pdf')
 
     // Escape closes the dropdown
     fireEvent.keyDown(document, { key: 'Escape' })

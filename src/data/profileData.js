@@ -3,6 +3,7 @@ export const PROFILE = {
   katakana: 'ハーディク・チェンブルカル',
   email: 'hardikchemburkar@gmail.com',
   phone: '+91 77386 67977',
+  portfolioUrl: 'https://hardikchemburkar.com',
   githubUrl: 'https://github.com/HardikChemburkar2402',
   linkedinUrl: 'https://www.linkedin.com/in/hardik-chemburkar/',
   huggingfaceUrl: 'https://huggingface.co/hxrdik24/nn-sentiment-analysis',
@@ -560,45 +561,45 @@ export const PUBLICATIONS = [
 
 export const RESUMES = [
   {
-    id: 'en-master',
+    id: 'en-resume',
     status: 'ready',
-    file: 'resumes/Hardik_Chemburkar_Master_Resume_EN.pdf',
-    downloadName: 'Hardik_Chemburkar_AI_ML_Resume_EN.pdf',
+    file: 'resumes/Hardik_Chemburkar_Resume.pdf',
+    downloadName: 'Hardik_Chemburkar_Resume.pdf',
     en: {
       label: 'English Resume (AI / ML Engineer — PDF)',
-      note: '2-Page Master Resume · Ready to Download',
+      note: '1-Page Tailored AI, ML & Data Resume · Instant Download',
     },
     jp: {
       label: '英文レジュメ（AI / ML Engineer — PDF）',
-      note: '2ページ詳細版・即時ダウンロード可',
+      note: '1ページAI・ML・データ職種特化版・即時ダウンロード',
     },
   },
   {
     id: 'shokumu-jp',
-    status: 'updating',
-    file: null,
-    mailtoSubject: 'Request: Japanese Shokumu Keirekisho (職務経歴書) — Hardik Chemburkar',
+    status: 'ready',
+    file: 'resumes/Hardik_Chemburkar_Resume_Shokumu_Keirekisho.pdf',
+    downloadName: 'Hardik_Chemburkar_Shokumu_Keirekisho.pdf',
     en: {
-      label: 'Japanese Shokumu Keirekisho (職務経歴書 — 日本語 PDF)',
-      note: 'Tailored AI v2 PDF finalizing — Click to request immediate copy',
+      label: 'Japanese Shokumu Keirekisho (職務経歴書 — PDF)',
+      note: '2-Page Detailed Japanese STAR Career History · Instant Download',
     },
     jp: {
-      label: '職務経歴書（日本語版 PDF）',
-      note: '最新AI職種向け改訂版 — クリックでメールにて即時送付いたします',
+      label: '職務経歴書（日本語 STAR詳細版 — PDF）',
+      note: '2ページ詳細版（実績・技術一覧・自己PR）・即時ダウンロード',
     },
   },
   {
-    id: 'shokumu-en',
-    status: 'updating',
-    file: null,
-    mailtoSubject: 'Request: English Shokumu Keirekisho — Hardik Chemburkar',
+    id: 'rirekisho-jp',
+    status: 'ready',
+    file: 'resumes/Hardik_Chemburkar_Resume_Rirekisho.pdf',
+    downloadName: 'Hardik_Chemburkar_Rirekisho.pdf',
     en: {
-      label: 'English Shokumu Keirekisho (Japan Format — PDF)',
-      note: 'Japan-format career history finalizing — Click to request copy',
+      label: 'Japanese Rirekisho (履歴書 — JIS Format PDF)',
+      note: '2-Page Standard Japanese Resume with Photo · Instant Download',
     },
     jp: {
-      label: '英文 職務経歴書（日本企業選考フォーマット PDF）',
-      note: '最新改訂版 — クリックでメールにて即時送付いたします',
+      label: '履歴書（JIS規格・顔写真付き — PDF）',
+      note: '2ページ標準様式（学歴・職歴・資格・志望動機）・即時ダウンロード',
     },
   },
 ]

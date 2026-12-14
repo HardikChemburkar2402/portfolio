@@ -332,8 +332,12 @@ export function ContactSection({ lang = 'en' }) {
                 {PROFILE.name} ({PROFILE.katakana})
               </strong>{' '}
               · {isJp ? 'アリゾナ大学大学院 データサイエンス修士' : 'M.S. Data Science, University of Arizona'} ·{' '}
-              <a href={assetUrl(RESUMES[0].file)} download={RESUMES[0].downloadName} style={{ textDecoration: 'underline' }}>
-                {isJp ? '英文レジュメPDF' : 'Download Master Resume PDF'}
+              <a
+                href={assetUrl((isJp ? RESUMES[1] : RESUMES[0]).file)}
+                download={(isJp ? RESUMES[1] : RESUMES[0]).downloadName}
+                style={{ textDecoration: 'underline' }}
+              >
+                {isJp ? '職務経歴書PDF' : 'Download Resume PDF'}
               </a>
             </div>
             <div style={{ fontStyle: 'italic' }}>
