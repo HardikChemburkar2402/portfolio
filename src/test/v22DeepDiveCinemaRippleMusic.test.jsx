@@ -117,4 +117,13 @@ describe('V2.2 Deep-Dive Case Studies, Cinematic Ease-Out Intro, Pond Ripples & 
     expect(css).toMatch(/@media\s*\(max-width:\s*1024px\)[\s\S]*?\.hero-cinema-controls\s*\{[\s\S]*?position:\s*relative;/)
     expect(css).not.toMatch(/@media\s*\(max-width:\s*540px\)[\s\S]*?\.header-inner\s*\{[^}]*padding:\s*8px\s+0;/)
   })
+
+  it('positions hero poster name in the upper sky zone above torso and anchors cutout flush to the 580px cinema frame', () => {
+    const css = fs.readFileSync(path.resolve(process.cwd(), 'src', 'styles', 'app.css'), 'utf-8')
+    expect(css).toMatch(/\.hero-stage-backdrop\s*\{[\s\S]*?height:\s*580px;/)
+    expect(css).toMatch(/\.hero-stage-center-title\s*\{[\s\S]*?top:\s*20px;/)
+    expect(css).not.toMatch(/\.hero-stage-center-title\s*\{[\s\S]*?top:\s*46%;/)
+    expect(css).toMatch(/\.hero-cinema-stage\.is-center\s+\.portrait-stage\s*\{[\s\S]*?translate3d\(-83\.4%,\s*0,\s*0\)/)
+    expect(css).toMatch(/\.portrait-dock-watermark\s*\{[\s\S]*?top:\s*50px;/)
+  })
 })

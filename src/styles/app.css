@@ -516,7 +516,10 @@ button:active,
 
 .hero-stage-backdrop {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 580px;
   border-radius: var(--radius-lg);
   background-size: cover;
   background-position: center 38%;
@@ -526,6 +529,7 @@ button:active,
   opacity: 0;
   transform: scale(1);
   pointer-events: none;
+  overflow: hidden;
   transition:
     opacity 1.2s var(--ease-cinema),
     transform 1.6s var(--ease-cinema);
@@ -536,12 +540,17 @@ button:active,
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: linear-gradient(180deg, rgba(15, 23, 42, 0.2) 0%, rgba(15, 23, 42, 0.6) 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(15, 23, 42, 0.44) 0%,
+    rgba(15, 23, 42, 0.22) 38%,
+    rgba(15, 23, 42, 0.58) 100%
+  );
 }
 
 .hero-cinema-stage.is-backdrop .hero-stage-backdrop {
   opacity: 1;
-  transform: scale(1.04);
+  transform: scale(1.015);
 }
 .hero-cinema-stage.is-center .hero-stage-backdrop {
   opacity: 1;
@@ -555,21 +564,21 @@ button:active,
   opacity: 0;
 }
 
-/* Full-Stage Centered Poster Name BEHIND Hardik during Beat 2 ("center") */
+/* Full-Stage Centered Poster Name in Upper Sky Zone BEHIND Hardik's Hair Crown during Beat 2 ("center") */
 .hero-stage-center-title {
   position: absolute;
   left: 50%;
-  top: 46%;
-  width: 96%;
+  top: 20px;
+  width: 94%;
   z-index: 2;
   text-align: center;
   pointer-events: none;
   display: flex;
   flex-direction: column;
   align-items: center;
-  line-height: 0.92;
+  line-height: 0.9;
   opacity: 0;
-  transform: translate3d(-50%, calc(-50% + 34px), 0) scale(0.94);
+  transform: translate3d(-50%, 24px, 0) scale(0.95);
   transition:
     opacity 1.05s var(--ease-cinema),
     transform 1.2s var(--ease-cinema);
@@ -577,22 +586,23 @@ button:active,
 
 .hero-cinema-stage.is-center .hero-stage-center-title {
   opacity: 1;
-  transform: translate3d(-50%, -50%, 0) scale(1);
+  transform: translate3d(-50%, 0, 0) scale(1);
 }
 
 .hero-cinema-stage.is-gliding .hero-stage-center-title,
 .hero-cinema-stage.is-docked .hero-stage-center-title {
   opacity: 0;
-  transform: translate3d(-50%, -56%, 0) scale(0.88);
+  transform: translate3d(-50%, -20px, 0) scale(0.92);
 }
 
 .poster-jp-kicker {
-  font-size: clamp(13px, 1.8vw, 19px);
+  font-size: clamp(12px, 1.35vw, 16px);
   font-weight: 800;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.22em;
   color: #fde047;
   text-shadow: 2px 2px 0 #0f172a;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
+  line-height: 1.2;
 }
 
 .poster-first,
@@ -600,19 +610,23 @@ button:active,
   display: block;
   font-family: var(--font-sans);
   font-weight: 800;
-  letter-spacing: -0.04em;
   text-transform: uppercase;
 }
 
 .poster-first {
-  font-size: clamp(54px, 9.6vw, 120px);
+  font-size: clamp(48px, 6.8vw, 94px);
+  line-height: 0.88;
+  letter-spacing: 0.08em;
   color: #ffffff;
   -webkit-text-stroke: 2.5px #0f172a;
   text-shadow: 6px 6px 0 #0f172a;
 }
 
 .poster-last {
-  font-size: clamp(36px, 6.8vw, 84px);
+  font-size: clamp(34px, 5.3vw, 74px);
+  line-height: 0.94;
+  letter-spacing: 0.06em;
+  margin-top: 4px;
   color: #fde047;
   -webkit-text-stroke: 2px #0f172a;
   text-shadow: 5px 5px 0 #0f172a;
@@ -701,8 +715,9 @@ button:active,
   flex-direction: column;
   justify-content: flex-end;
   overflow: hidden;
-  min-height: 480px;
-  padding: 20px 20px 0;
+  height: 580px;
+  min-height: 580px;
+  padding: 16px 20px 0;
   transform: translate3d(0, 0, 0) scale(1);
   opacity: 1;
   will-change: transform, opacity;
@@ -727,11 +742,11 @@ button:active,
 .portrait-dock-watermark {
   position: absolute;
   left: 50%;
-  top: 30%;
-  transform: translate(-50%, -50%);
+  top: 50px;
+  transform: translateX(-50%);
   z-index: 1;
   text-align: center;
-  width: 100%;
+  width: 94%;
   pointer-events: none;
   line-height: 0.92;
   font-weight: 800;
@@ -740,15 +755,18 @@ button:active,
 }
 .portrait-dock-watermark span:first-child {
   display: block;
-  font-size: clamp(40px, 4.2vw, 60px);
-  color: rgba(15, 23, 42, 0.12);
-  -webkit-text-stroke: 1.1px rgba(15, 23, 42, 0.25);
+  font-size: clamp(34px, 3.6vw, 48px);
+  letter-spacing: 0.06em;
+  color: rgba(15, 23, 42, 0.14);
+  -webkit-text-stroke: 1.1px rgba(15, 23, 42, 0.28);
 }
 .portrait-dock-watermark span:last-child {
   display: block;
-  font-size: clamp(26px, 2.8vw, 40px);
-  color: rgba(29, 78, 216, 0.13);
-  -webkit-text-stroke: 1px rgba(29, 78, 216, 0.25);
+  margin-top: 2px;
+  font-size: clamp(22px, 2.3vw, 31px);
+  letter-spacing: 0.05em;
+  color: rgba(29, 78, 216, 0.16);
+  -webkit-text-stroke: 1px rgba(29, 78, 216, 0.28);
 }
 
 .hero-cinema-stage.is-backdrop .portrait-stage {
@@ -757,7 +775,7 @@ button:active,
   box-shadow: none;
   backdrop-filter: none;
   opacity: 0;
-  transform: translate3d(-76%, 48px, 0) scale(0.94);
+  transform: translate3d(-83.4%, 38px, 0) scale(0.96);
   pointer-events: none;
 }
 
@@ -767,7 +785,12 @@ button:active,
   box-shadow: none;
   backdrop-filter: none;
   opacity: 1;
-  transform: translate3d(-76%, 10px, 0) scale(1.06);
+  transform: translate3d(-83.4%, 0, 0) scale(1);
+}
+
+.hero-cinema-stage.is-backdrop .portrait-layers,
+.hero-cinema-stage.is-center .portrait-layers {
+  transform: translate3d(0, 40px, 0);
 }
 
 .hero-cinema-stage.is-backdrop .portrait-window-bg,
@@ -798,8 +821,7 @@ button:active,
   position: relative;
   z-index: 3;
   width: 100%;
-  max-width: 365px;
-  margin: 44px auto 0;
+  margin: 0 auto;
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -809,10 +831,12 @@ button:active,
 .portrait-real-photo {
   position: relative;
   z-index: 3;
-  width: 90%;
-  height: auto;
+  height: 416px;
+  width: auto;
+  max-width: 92%;
   display: block;
   object-fit: contain;
+  object-position: bottom center;
   filter: drop-shadow(0 16px 28px rgba(15, 23, 42, 0.34));
 }
 
@@ -820,6 +844,7 @@ button:active,
   position: relative;
   z-index: 4;
   margin: 0 -20px;
+  min-height: 40px;
   padding: 10px 16px;
   background: var(--ink-strong);
   color: #fff;
@@ -1940,21 +1965,41 @@ button:active,
     position: relative;
     top: auto;
     right: auto;
+    grid-row: 1;
     justify-self: end;
     margin-bottom: -10px;
-  }
-  .hero-stage-center-title {
-    top: 260px;
-  }
-  .hero-cinema-stage.is-backdrop .portrait-stage {
-    transform: translate3d(0, -92%, 0) scale(0.94);
-  }
-  .hero-cinema-stage.is-center .portrait-stage {
-    transform: translate3d(0, -100%, 0) scale(1.02);
   }
   .portrait-stage {
     position: relative;
     top: auto;
+    grid-row: 2;
+    height: 470px;
+    min-height: 470px;
+  }
+  .hero-main-panel {
+    grid-row: 3;
+  }
+  .hero-stage-backdrop {
+    top: 40px;
+    height: 470px;
+  }
+  .hero-stage-center-title {
+    top: 56px;
+  }
+  .poster-first {
+    font-size: clamp(36px, 10.5vw, 68px);
+  }
+  .poster-last {
+    font-size: clamp(24px, 7.2vw, 48px);
+  }
+  .portrait-real-photo {
+    height: 332px;
+  }
+  .hero-cinema-stage.is-backdrop .portrait-stage {
+    transform: translate3d(0, 28px, 0) scale(0.96);
+  }
+  .hero-cinema-stage.is-center .portrait-stage {
+    transform: translate3d(0, 0, 0) scale(1);
   }
   .archive-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
