@@ -3,8 +3,8 @@ import { assetUrl } from '../utils/assetUrl.js'
 
 const BGM_ASSET_PATH = 'assets/audio/tokyo-ambient-theme.mp3'
 const DEFAULT_VOLUME = 20
-const TRACK_START_SEC = 2.0
-const TRACK_LOOP_END_SEC = 230.8
+const TRACK_START_SEC = 0
+const TRACK_LOOP_END_SEC = 510.0
 
 export function AmbientMusicPlayer({ lang = 'en' }) {
   const isJp = lang === 'jp'
@@ -31,7 +31,7 @@ export function AmbientMusicPlayer({ lang = 'en' }) {
     if (!a || userPausedRef.current) return
     a.muted = false
     applyVolume(volumeRef.current)
-    if (a.duration > 10 && a.currentTime < 1.8) {
+    if (TRACK_START_SEC > 0 && a.duration > 10 && a.currentTime < TRACK_START_SEC) {
       try {
         a.currentTime = TRACK_START_SEC
       } catch {
@@ -76,7 +76,7 @@ export function AmbientMusicPlayer({ lang = 'en' }) {
     const a = audioRef.current
     if (!a) return
 
-    // Default ON at 40% volume immediately on load
+    // Default ON at 20% volume immediately on load
     a.volume = DEFAULT_VOLUME / 100
     a.muted = false
     attemptPlay()
@@ -115,7 +115,7 @@ export function AmbientMusicPlayer({ lang = 'en' }) {
     const a = audioRef.current
     if (!a) return
     applyVolume(volumeRef.current)
-    if (a.duration > 10 && a.currentTime < 1.8) {
+    if (TRACK_START_SEC > 0 && a.duration > 10 && a.currentTime < TRACK_START_SEC) {
       try {
         a.currentTime = TRACK_START_SEC
       } catch {
@@ -130,7 +130,7 @@ export function AmbientMusicPlayer({ lang = 'en' }) {
   const handleTimeUpdate = () => {
     const a = audioRef.current
     if (!a || userPausedRef.current) return
-    if (a.duration > 235 && a.currentTime >= TRACK_LOOP_END_SEC) {
+    if (a.duration > TRACK_LOOP_END_SEC + 1 && a.currentTime >= TRACK_LOOP_END_SEC) {
       try {
         a.currentTime = TRACK_START_SEC
         const p = a.play()
