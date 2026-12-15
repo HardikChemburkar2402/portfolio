@@ -5,6 +5,9 @@ import { assetUrl } from '../utils/assetUrl.js'
 
 const REQUIRED_ASSETS = [
   'CNAME',
+  'robots.txt',
+  'sitemap.xml',
+  'assets/og-preview.jpg',
   'assets/hardik-photo.png',
   'assets/japan-studio-bg.jpg',
   'assets/line-qr.png',
@@ -35,6 +38,8 @@ describe('assetUrl, CNAME & public asset manifest', () => {
       expect(fs.existsSync(full), `Missing public/${rel}`).toBe(true)
       if (rel === 'CNAME') {
         expect(fs.readFileSync(full, 'utf-8').trim()).toBe('hardikchemburkar.com')
+      } else if (rel === 'robots.txt' || rel === 'sitemap.xml') {
+        expect(fs.readFileSync(full, 'utf-8')).toContain('https://hardikchemburkar.com/')
       } else {
         expect(fs.statSync(full).size).toBeGreaterThan(1000)
       }
@@ -52,5 +57,23 @@ describe('assetUrl, CNAME & public asset manifest', () => {
         pdfBytes.includes(expectedUri) || pdfBytes.toLowerCase().includes(expectedUriHex)
       expect(hasUri, `${pdfName} missing clickable https://hardikchemburkar.com URI`).toBe(true)
     }
+  })
+
+  it('includes valid SEO metadata (hreflang, og:image, twitter:card, parseable JSON-LD) and CSP security headers in index.html', () => {
+    const html = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf-8')
+    expect(html).toContain('http-equiv="Content-Security-Policy"')
+    expect(html).toContain('name="referrer" content="strict-origin-when-cross-origin"')
+    expect(html).toContain('hreflang="ja" href="https://hardikchemburkar.com/?lang=jp"')
+    expect(html).toContain('property="og:image" content="https://hardikchemburkar.com/assets/og-preview.jpg"')
+    expect(html).toContain('name="twitter:card" content="summary_large_image"')
+
+    const ldMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)
+    expect(ldMatch, 'Missing JSON-LD structured data script').not.toBeNull()
+    const ld = JSON.parse(ldMatch[1])
+    expect(ld['@context']).toBe('https://schema.org')
+    const person = ld['@graph'].find((node) => node['@type'] === 'Person')
+    expect(person?.name).toBe('Hardik Chemburkar')
+    expect(person?.alternateName).toBe('ハーディク・チェンブルカル')
+    expect(person?.url).toBe('https://hardikchemburkar.com/')
   })
 })
