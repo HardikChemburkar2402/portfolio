@@ -1,0 +1,41 @@
+# Hardik Chemburkar (ハーディク・チェンブルカル)
+
+> Official portfolio of Hardik Chemburkar — AI / ML Engineer, Data Scientist, and Data Analyst. M.S. in Data Science (University of Arizona, 3.88 GPA), B.Tech in AI & Machine Learning (TCET Mumbai, 9.47 GPA), and Oracle Cloud Infrastructure 2025 Certified Data Science Professional. Ready to relocate to Japan.
+
+## Official Pages
+- English Portfolio (Primary): https://hardikchemburkar.com/
+- Japanese Portfolio (日本語版): https://hardikchemburkar.com/jp/
+- English Resume (PDF): https://hardikchemburkar.com/resumes/Hardik_Chemburkar_Resume.pdf
+- Japanese Shokumu Keirekisho / 職務経歴書 (PDF): https://hardikchemburkar.com/resumes/Hardik_Chemburkar_Resume_Shokumu_Keirekisho.pdf
+- Japanese Rirekisho / 履歴書 (PDF): https://hardikchemburkar.com/resumes/Hardik_Chemburkar_Resume_Rirekisho.pdf
+
+## Verified Professional Profiles
+- LinkedIn: https://www.linkedin.com/in/hardik-chemburkar/
+- GitHub: https://github.com/HardikChemburkar2402
+- Hugging Face: https://huggingface.co/hxrdik24/nn-sentiment-analysis
+- Kaggle: https://www.kaggle.com/hardikchemburkar
+- Email: hardikchemburkar@gmail.com
+
+## Core Technical Expertise
+- Machine Learning, Deep Learning & Edge AI: Python, TensorFlow/Keras, TensorFlow Lite (quantization), Google Coral TPU, PyTorch, scikit-learn, XGBoost, OpenCV (RGB + Thermal), SHAP
+- LLMs, NLP & Semantic RAG: Hugging Face Transformers, BioBERT, BART, ChromaDB (490K+ docs), Vertex AI, Gemini, Ollama, BERTopic, TF-IDF
+- Data Science & BI Analytics: SQL (PostgreSQL, MySQL, Oracle), R (dplyr, ggplot2, Shiny), pandas, NumPy, Quarto, Streamlit, Tableau, Power BI
+- Data Engineering & Full-Stack: Docker, FastAPI, Flask, OpenSearch, MongoDB, Oracle Cloud (OCI Data Science), Next.js 15, TypeScript, Prisma
+
+## Flagship Projects
+- **DHLitSearch (M.S. Capstone Lead, University of Arizona):** Semantic search and multi-backend RAG over 490,482 OpenAlex digital-health papers in a 10 GB BioBERT ChromaDB vector store (92%+ cosine similarity, 70–80% Precision@10). https://github.com/HardikChemburkar2402/DHLitSearch-capstone
+- **HydroTek Farm Edge-AI Pest Detection (AI Intern, HydroTek Farm LLC):** Quantized TFLite CNN on Google Coral TPU running 100% offline with dual RGB+Thermal OpenCV pipelines, Flask API, and Ionic/Angular live alerts (~90% validation accuracy; 35% to 82% field detection jump). https://github.com/HardikChemburkar2402/Hydrotek-Farm-LLC-AI-Intern
+- **CodaBench #6936 Multi-Label Conversational Sentiment NN (INFO 557):** Scratch Keras 1D-CNN/RNN reaching 0.85 Micro-F1 on 3,110 unseen 7-label dialogues. https://github.com/HardikChemburkar2402/Neural-Network---INFO-557
+- **Tucson PD Crime Analytics Dashboard (University of Arizona):** 6-person team ETL + interactive Quarto dashboard across 181,688 Tucson crime logs (2018–2024).
+- **Telco Customer Churn & Profit-Threshold Modeling:** SHAP-explained churn classifier calibrated to optimal business profit threshold (+$46,150 test profit lift).
+- **PodiumPulse:** Offline-first AI-augmented live sports scoring platform with deterministic zero-float-error integer milli-point calculation and Chromebook IndexedDB sync.
+
+## Publications
+1. Chemburkar, H. et al. (2024). *Hydroponics by Using Edge Devices* (First Author). Proceedings of Multicon-W 2024 (IC-ICN), TCET, Mumbai.
+2. Chemburkar, H. et al. (2023). *Hydrotrophic Agriculture: Scope and Limitations* (First Author). Proceedings of Multicon-W 2023 (IC-ICN), TCET, Mumbai.
+3. Patil, M., Lathi, S., Chemburkar, H., & Khandare, A. (2024). *AI Based Pedagogies for Teaching Learning in Engineering Education*. ISTE Journal of Technical Education, Vol. 47, Issue 4.
+
+## Credentials & Education
+- M.S. in Data Science — University of Arizona (Aug 2024 – May 2026, GPA 3.88 / 4.0)
+- B.Tech in Artificial Intelligence & Machine Learning — Thakur College of Engineering & Technology (TCET), Mumbai (Aug 2020 – May 2024, GPA 9.47 / 10.0)
+- Oracle Cloud Infrastructure 2025 Certified Data Science Professional (Oct 2025 – Oct 2027)

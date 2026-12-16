@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
 
+# Search & AI discovery manifests
+# https://hardikchemburkar.com/llms.txt
 Sitemap: https://hardikchemburkar.com/sitemap.xml

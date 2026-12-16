@@ -39,3 +39,9 @@ jobs:
     steps:
       - uses: actions/deploy-pages@v4
         id: deployment
+      - name: Notify IndexNow (Bing, Yahoo, DuckDuckGo, Yandex, Naver)
+        if: success()
+        run: |
+          curl -fsS -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" \
+            -d '{"host":"hardikchemburkar.com","key":"8f4e2b91c7d34a60b5e192f4a8c37d06","keyLocation":"https://hardikchemburkar.com/8f4e2b91c7d34a60b5e192f4a8c37d06.txt","urlList":["https://hardikchemburkar.com/","https://hardikchemburkar.com/jp/","https://hardikchemburkar.com/llms.txt"]}' || true

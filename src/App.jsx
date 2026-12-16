@@ -11,8 +11,8 @@ import { CredentialsSection } from './components/CredentialsSection.jsx'
 import { ContactSection } from './components/ContactSection.jsx'
 import { AmbientMusicPlayer } from './components/AmbientMusicPlayer.jsx'
 
-export default function App() {
-  const { lang, setLang } = useLocale()
+export default function App({ initialLang } = {}) {
+  const { lang, setLang } = useLocale(initialLang)
   usePondRipple()
   const isJp = lang === 'jp'
 

@@ -24,22 +24,34 @@ function readStoredLang() {
   return null
 }
 
-function getInitialLang() {
-  if (typeof window === 'undefined') return 'en'
+const EN_TITLE = 'Hardik Chemburkar — AI / ML Engineer & Data Scientist | Official Portfolio'
+const JP_TITLE = 'ハーディク・チェンブルカル (Hardik Chemburkar) — AI・MLエンジニア・データサイエンティスト 公式ポートフォリオ'
+
+function isJpPath(pathname) {
+  return /(^|\/)jp\/?$/i.test(pathname || '')
+}
+
+function getInitialLang(initialLang) {
+  if (typeof window === 'undefined') {
+    return initialLang === 'jp' || initialLang === 'ja' ? 'jp' : 'en'
+  }
   const fromUrl = parseUrlLang(window.location.search)
   if (fromUrl) return fromUrl
+  if (isJpPath(window.location.pathname)) return 'jp'
+  if (initialLang === 'jp' || initialLang === 'en') return initialLang
   const fromStorage = readStoredLang()
   if (fromStorage) return fromStorage
   return 'en'
 }
 
-export function useLocale() {
-  const [lang, setLangState] = useState(getInitialLang)
+export function useLocale(initialLang) {
+  const [lang, setLangState] = useState(() => getInitialLang(initialLang))
 
   const syncDomAndUrl = useCallback((next) => {
     if (typeof document !== 'undefined') {
       document.documentElement.dataset.mode = next
       document.documentElement.lang = next === 'jp' ? 'ja' : 'en'
+      document.title = next === 'jp' ? JP_TITLE : EN_TITLE
     }
     if (typeof window !== 'undefined') {
       try {
@@ -50,8 +62,15 @@ export function useLocale() {
       try {
         const url = new URL(window.location.href)
         if (next === 'jp') {
-          url.searchParams.set('lang', 'jp')
+          if (!isJpPath(url.pathname)) {
+            url.searchParams.set('lang', 'jp')
+          } else {
+            url.searchParams.delete('lang')
+          }
         } else {
+          if (isJpPath(url.pathname)) {
+            url.pathname = url.pathname.replace(/\/jp\/?$/i, '/') || '/'
+          }
           url.searchParams.delete('lang')
         }
         window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`)

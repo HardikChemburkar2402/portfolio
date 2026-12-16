@@ -142,6 +142,11 @@ describe('useLocale hook & Review Focus #1 resilience', () => {
     window.history.replaceState({}, '', '/portfolio/?lang=fr')
     const { result: r2 } = renderHook(() => useLocale())
     expect(r2.current.lang).toBe('en')
+
+    window.localStorage.clear()
+    window.history.replaceState({}, '', '/jp/')
+    const { result: r3 } = renderHook(() => useLocale())
+    expect(r3.current.lang).toBe('jp')
   })
 
   it('does not crash when localStorage throws SecurityError', () => {

@@ -5,20 +5,44 @@
 >
   <url>
     <loc>https://hardikchemburkar.com/</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hardikchemburkar.com/" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://hardikchemburkar.com/?lang=jp" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://hardikchemburkar.com/jp/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hardikchemburkar.com/" />
   </url>
   <url>
-    <loc>https://hardikchemburkar.com/?lang=jp</loc>
+    <loc>https://hardikchemburkar.com/jp/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hardikchemburkar.com/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://hardikchemburkar.com/jp/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hardikchemburkar.com/" />
+  </url>
+  <url>
+    <loc>https://hardikchemburkar.com/resumes/Hardik_Chemburkar_Resume.pdf</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://hardikchemburkar.com/" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://hardikchemburkar.com/?lang=jp" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://hardikchemburkar.com/" />
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hardikchemburkar.com/resumes/Hardik_Chemburkar_Resume_Shokumu_Keirekisho.pdf</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hardikchemburkar.com/resumes/Hardik_Chemburkar_Resume_Rirekisho.pdf</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hardikchemburkar.com/llms.txt</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
 </urlset>

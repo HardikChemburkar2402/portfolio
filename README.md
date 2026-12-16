@@ -1,16 +1,16 @@
 # Hardik Chemburkar — AI / ML Engineer & Data Scientist Portfolio
 
 [![Live Site](https://img.shields.io/badge/Live-hardikchemburkar.com-1d4ed8?style=flat-square&logo=cloudflare&logoColor=white)](https://hardikchemburkar.com)
-[![Japanese Mode](https://img.shields.io/badge/%E6%97%A5%E6%9C%AC%E8%AA%9E%E7%89%88-%3Flang%3Djp-dc2626?style=flat-square)](https://hardikchemburkar.com/?lang=jp)
+[![Japanese Mode](https://img.shields.io/badge/%E6%97%A5%E6%9C%AC%E8%AA%9E%E7%89%88-%2Fjp%2F-dc2626?style=flat-square)](https://hardikchemburkar.com/jp/)
 [![Deploy to GitHub Pages](https://github.com/HardikChemburkar2402/portfolio/actions/workflows/deploy.yml/badge.svg)](https://github.com/HardikChemburkar2402/portfolio/actions/workflows/deploy.yml)
-[![React 19](https://img.shields.io/badge/React-19-61dafb?style=flat-square&logo=react&logoColor=black)](https://react.dev)
+[![React 18](https://img.shields.io/badge/React-18-61dafb?style=flat-square&logo=react&logoColor=black)](https://react.dev)
 [![Vite 6](https://img.shields.io/badge/Vite-6-646cff?style=flat-square&logo=vite&logoColor=white)](https://vite.dev)
 
 Bilingual (**English** primary ↔ **日本語** toggle) portfolio built for recruiters and hiring managers across global and Japanese tech companies. Designed so visitors understand my technical impact, production AI/ML track record, visa readiness, and communication profile within the first 10 seconds.
 
-- **Production URL (English):** https://hardikchemburkar.com
-- **Production URL (日本語 / Japanese Mode):** https://hardikchemburkar.com/?lang=jp
-- **GitHub Pages Mirror:** https://hardikchemburkar2402.github.io/portfolio/
+- **Production URL (English):** https://hardikchemburkar.com/
+- **Production URL (日本語 / Japanese Mode):** https://hardikchemburkar.com/jp/
+- **AI Discovery Manifest (`llms.txt`):** https://hardikchemburkar.com/llms.txt
 
 ---
 
@@ -31,7 +31,7 @@ Bilingual (**English** primary ↔ **日本語** toggle) portfolio built for rec
 
 | Layer | Technologies |
 | --- | --- |
-| **Frontend** | React 19, Vite 6, Custom CSS Design Tokens & GPU-only Animations |
+| **Frontend** | React 18, Vite 6 (with Build-Time SSR Pre-Rendering), Custom CSS Design Tokens |
 | **Testing & QA** | Vitest, React Testing Library, jsdom (`40` automated unit, asset & accessibility tests) |
 | **Hosting & DNS** | GitHub Actions → GitHub Pages + Cloudflare Custom Domain (`hardikchemburkar.com`) |
 | **Design & Media** | Custom Nano Banana 3 visual assets, self-hosted HTML5 MP3 audio, pypdf-stamped PDFs |
@@ -88,7 +88,12 @@ npm run preview
 
 ## Release History & Update Log
 
-### v2.4 — Custom Domain Launch, Shamisen BGM & Repository Documentation *(Latest)*
+### v2.5 — Build-Time SSG Pre-Rendering, Dedicated `/jp/` Route, Entity SEO & IndexNow *(Latest)*
+- Added build-time static HTML pre-rendering (`scripts/prerender.mjs` + `src/entry-server.jsx`) outputting full crawlable HTML for both `/` (English) and `/jp/` (Japanese) so Google, Bing, Yahoo Japan, DuckDuckGo, and AI search engines index 100% of portfolio content without JavaScript.
+- Upgraded Entity Home JSON-LD (`Person`, `ProfilePage`, `WebSite`, flagship `SoftwareSourceCode` projects, and `ScholarlyArticle` publications), added `public/llms.txt` for AI search discovery, and created a `1200×630` OpenGraph card (`og-preview.jpg`).
+- Added automated **IndexNow** verification key + post-deploy GitHub Actions ping to instantly notify Bing, Yahoo, DuckDuckGo, Yandex, and Naver on every release.
+
+### v2.4 — Custom Domain Launch, Shamisen BGM & Repository Documentation
 - Replaced background track with a traditional Japanese shamisen, taiko, and flute instrumental (`tokyo-ambient-theme.mp3`) looping seamlessly at **20% volume** by default.
 - Connected custom Cloudflare domain **`https://hardikchemburkar.com`** (`www` CNAME + apex `A` records) to GitHub Pages with HTTPS enforcement.
 - Replaced legacy design-handoff README with full project documentation and release changelog.
