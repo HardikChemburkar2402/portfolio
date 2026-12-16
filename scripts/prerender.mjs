@@ -71,6 +71,20 @@ let jpDocument = template
     /<meta\s+name="twitter:description"\s+content="[\s\S]*?"\s*\/>/,
     `<meta name="twitter:description" content="${jpOgDesc}" />`,
   )
+  .replace(
+    /(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/,
+    (_, open, jsonText, close) => {
+      const ld = JSON.parse(jsonText)
+      const profilePage = ld['@graph']?.find((n) => n['@type'] === 'ProfilePage')
+      if (profilePage) {
+        profilePage['@id'] = 'https://hardikchemburkar.com/jp/#profilepage'
+        profilePage.url = 'https://hardikchemburkar.com/jp/'
+        profilePage.name = jpTitle
+        profilePage.inLanguage = 'ja'
+      }
+      return `${open}\n${JSON.stringify(ld, null, 2)}\n${close}`
+    },
+  )
   .replace(ROOT_DIV, `<div id="root" data-ssr-lang="jp">${jpHtml}</div>`)
 
 const jpDir = path.join(distDir, 'jp')

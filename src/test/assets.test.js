@@ -76,6 +76,8 @@ describe('assetUrl, CNAME & public asset manifest', () => {
     const ld = JSON.parse(ldMatch[1])
     expect(ld['@context']).toBe('https://schema.org')
     const person = ld['@graph'].find((node) => node['@type'] === 'Person')
+    const profilePage = ld['@graph'].find((node) => node['@type'] === 'ProfilePage')
+    expect(profilePage?.dateModified).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(Z|[+-]\d{2}:\d{2})$/)
     expect(person?.name).toBe('Hardik Chemburkar')
     expect(Array.isArray(person?.alternateName) ? person.alternateName : [person?.alternateName]).toContain('ハーディク・チェンブルカル')
     expect(person?.url).toBe('https://hardikchemburkar.com/')

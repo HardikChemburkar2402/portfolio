@@ -338,6 +338,14 @@ export function ContactSection({ lang = 'en' }) {
                 style={{ textDecoration: 'underline' }}
               >
                 {isJp ? '職務経歴書PDF' : 'Download Resume PDF'}
+              </a>{' '}
+              ·{' '}
+              <a
+                href={isJp ? 'https://hardikchemburkar.com/' : 'https://hardikchemburkar.com/jp/'}
+                hrefLang={isJp ? 'en' : 'ja'}
+                style={{ textDecoration: 'underline' }}
+              >
+                {isJp ? 'English Version' : '日本語版 (Japanese)'}
               </a>
             </div>
             <div style={{ fontStyle: 'italic' }}>
